@@ -1,0 +1,23 @@
+{
+  "name": "PBS Utah presentation and dashboard palette",
+  "verified_on": "2026-12-02",
+  "sources": [
+    "https://www.pbsutah.org/",
+    "https://www.pbs.org/brand"
+  ],
+  "primary": "#2638C4",
+  "medium_blue": "#0F1E8C",
+  "navy": "#0A145A",
+  "light_blue": "#486CD8",
+  "white": "#FFFFFF",
+  "teal_accent": "#48D3CD",
+  "yellow_accent": "#FFCF00",
+  "coral_accent": "#FE704E",
+  "surface": "#EEF0F5",
+  "light_surface": "#E9EBF9",
+  "border": "#D3D7F3",
+  "muted_text": "#5B627A",
+  "context_series": "#8890A8",
+  "accessible_coral": "#AC3F27",
+  "notes": "Primary/medium blues and pale surfaces occur in PBS Utah's public website. Navy, light blue and accents follow PBS's official palette. Muted/context colors and darkened coral are supporting accessible tones. This is project styling, not a claim of PBS endorsement."
+}

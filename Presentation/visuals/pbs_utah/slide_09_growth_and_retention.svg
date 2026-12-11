@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>The larger-total-giving list declines by $49.2k</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>The larger-total-giving list declines by $49.2k</dc:title>
+    <dc:description>The next-year-dollar list contains $230.6k of next-year hard credit, versus $56.6k in the growth list. Its higher starting level means that total still represents a decline.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 278.4 415.8 
+L 796.8 415.8 
+L 796.8 156.6 
+L 278.4 156.6 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 278.4 415.8 
+L 278.4 156.6 
+" clip-path="url(#p57a33d2b12)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="278.4" y="437.197656" transform="rotate(-0 278.4 437.197656)">$0k</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 435.409049 415.8 
+L 435.409049 156.6 
+" clip-path="url(#p57a33d2b12)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="435.409049" y="437.197656" transform="rotate(-0 435.409049 437.197656)">$100k</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 592.418097 415.8 
+L 592.418097 156.6 
+" clip-path="url(#p57a33d2b12)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="592.418097" y="437.197656" transform="rotate(-0 592.418097 437.197656)">$200k</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 749.427146 415.8 
+L 749.427146 156.6 
+" clip-path="url(#p57a33d2b12)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="749.427146" y="437.197656" transform="rotate(-0 749.427146 437.197656)">$300k</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9"/>
+     <g id="text_5">
+      <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(155.6025 223.805815)">Dollar-growth</text>
+      <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(202.87 241.722315)">ranking</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10"/>
+     <g id="text_6">
+      <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(134.96 349.023207)">Next-year-dollar</text>
+      <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(202.87 366.939707)">ranking</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 321.481454 225.469565 
+Q 340.408871 225.469565 356.541204 225.469565 
+" clip-path="url(#p57a33d2b12)" style="fill: none; stroke: #2638c4; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 348.941204 221.669565 
+L 356.541204 225.469565 
+L 348.941204 229.269565 
+z
+" clip-path="url(#p57a33d2b12)" style="fill: #2638c4; stroke: #2638c4; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 709.717932 350.686957 
+Q 679.127779 350.686957 651.332711 350.686957 
+" clip-path="url(#p57a33d2b12)" style="fill: none; stroke: #486cd8; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 658.932711 354.486957 
+L 651.332711 350.686957 
+L 658.932711 346.886957 
+z
+" clip-path="url(#p57a33d2b12)" style="fill: #486cd8; stroke: #486cd8; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m25a555a113" d="M 0 5 
+C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
+C 4.473168 2.597899 5 1.326016 5 0 
+C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
+C 2.597899 -4.473168 1.326016 -5 0 -5 
+C -1.326016 -5 -2.597899 -4.473168 -3.535534 -3.535534 
+C -4.473168 -2.597899 -5 -1.326016 -5 0 
+C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
+C -2.597899 4.473168 -1.326016 5 0 5 
+z
+" style="stroke: #8890a8; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p57a33d2b12)">
+     <use xlink:href="#m25a555a113" x="313.484201" y="225.469565" style="fill: #ffffff; stroke: #8890a8; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m7c31131154" d="M 0 5.244044 
+C 1.390737 5.244044 2.7247 4.691499 3.708099 3.708099 
+C 4.691499 2.7247 5.244044 1.390737 5.244044 0 
+C 5.244044 -1.390737 4.691499 -2.7247 3.708099 -3.708099 
+C 2.7247 -4.691499 1.390737 -5.244044 0 -5.244044 
+C -1.390737 -5.244044 -2.7247 -4.691499 -3.708099 -3.708099 
+C -4.691499 -2.7247 -5.244044 -1.390737 -5.244044 0 
+C -5.244044 1.390737 -4.691499 2.7247 -3.708099 3.708099 
+C -2.7247 4.691499 -1.390737 5.244044 0 5.244044 
+z
+" style="stroke: #2638c4"/>
+    </defs>
+    <g clip-path="url(#p57a33d2b12)">
+     <use xlink:href="#m7c31131154" x="367.338283" y="225.469565" style="fill: #2638c4; stroke: #2638c4"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="313.484201" y="205.469565" transform="rotate(-0 313.484201 205.469565)">Current $22.3k</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="367.338283" y="253.469565" transform="rotate(-0 367.338283 253.469565)">Next year $56.6k</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2638c4" x="817.536" y="230.43644" transform="rotate(-0 817.536 230.43644)">+$34.3k</text>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p57a33d2b12)">
+     <use xlink:href="#m25a555a113" x="717.722034" y="350.686957" style="fill: #ffffff; stroke: #8890a8; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="m134c6484a9" d="M 0 5.244044 
+C 1.390737 5.244044 2.7247 4.691499 3.708099 3.708099 
+C 4.691499 2.7247 5.244044 1.390737 5.244044 0 
+C 5.244044 -1.390737 4.691499 -2.7247 3.708099 -3.708099 
+C 2.7247 -4.691499 1.390737 -5.244044 0 -5.244044 
+C -1.390737 -5.244044 -2.7247 -4.691499 -3.708099 -3.708099 
+C -4.691499 -2.7247 -5.244044 -1.390737 -5.244044 0 
+C -5.244044 1.390737 -4.691499 2.7247 -3.708099 3.708099 
+C -2.7247 4.691499 -1.390737 5.244044 0 5.244044 
+z
+" style="stroke: #486cd8"/>
+    </defs>
+    <g clip-path="url(#p57a33d2b12)">
+     <use xlink:href="#m134c6484a9" x="640.535922" y="350.686957" style="fill: #486cd8; stroke: #486cd8"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="717.722034" y="330.686957" transform="rotate(-0 717.722034 330.686957)">Current $279.8k</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #486cd8" x="640.535922" y="378.686957" transform="rotate(-0 640.535922 378.686957)">Next year $230.6k</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #486cd8" x="817.536" y="355.653832" transform="rotate(-0 817.536 355.653832)">−$49.2k</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">The larger-total-giving list declines by $49.2k</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">Observed current and next-year hard-credit totals · CV mean · 1,000 households in each list</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.381109)">Source: cv_average.csv. Larger established donors may still warrant retention outreach. This prediction comparison cannot estimate the</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">benefit of contacting them.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p57a33d2b12">
+   <rect x="278.4" y="156.6" width="518.4" height="259.2"/>
+  </clipPath>
+ </defs>
+</svg>

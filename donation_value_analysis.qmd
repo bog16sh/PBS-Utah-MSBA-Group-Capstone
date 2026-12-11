@@ -1,0 +1,17 @@
+---
+title: "Prioritizing household donation dollars"
+subtitle: "Dollar-growth prioritization for one 1,000-household review list"
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: true
+    code-tools: true
+execute:
+  echo: true
+  warning: false
+  cache: false
+jupyter: python3
+---
+
+{{< include _donation_value_body.qmd >}}

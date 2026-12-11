@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>One priority list connects staff to household context</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>One priority list connects staff to household context</dc:title>
+    <dc:description>The staff workflow centers on priorities, household context and the next action. Model evaluation and system history stay in separate reference tools.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 56.304 359.64 
+L 283.44 359.64 
+L 283.44 214.11 
+L 56.304 214.11 
+z
+" clip-path="url(#p885d218bf5)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 366.432 359.64 
+L 593.568 359.64 
+L 593.568 214.11 
+L 366.432 214.11 
+z
+" clip-path="url(#p885d218bf5)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 676.56 359.64 
+L 903.696 359.64 
+L 903.696 214.11 
+L 676.56 214.11 
+z
+" clip-path="url(#p885d218bf5)" style="fill: #e9ebf9; stroke: #2638c4; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 286.441267 286.875 
+Q 324.935343 286.875 361.52876 286.875 
+" clip-path="url(#p885d218bf5)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 355.52876 283.875 
+L 361.52876 286.875 
+L 355.52876 289.875 
+z
+" clip-path="url(#p885d218bf5)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 596.569267 286.875 
+Q 635.063343 286.875 671.65676 286.875 
+" clip-path="url(#p885d218bf5)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 665.65676 283.875 
+L 671.65676 286.875 
+L 665.65676 289.875 
+z
+" clip-path="url(#p885d218bf5)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="169.872" y="259.2109" transform="rotate(-0 169.872 259.2109)">Today</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(123.863172 301.086239)">Next priorities</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(135.510359 318.112887)">Follow-ups</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(121.382 335.139536)">Recent activity</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="480" y="259.2734" transform="rotate(-0 480 259.2734)">Households</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(422.805078 309.599563)">Search and filters</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(404.319687 326.626212)">One row per household</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="790.128" y="259.2734" transform="rotate(-0 790.128 259.2734)">Household record</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(744.965188 301.086239)">Giving history</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(716.449484 318.112887)">Notes and preferences</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(726.424953 335.139536)">Contact restrictions</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="480" y="413.1" transform="rotate(-0 480 413.1)">Managers also have team assignments and prepared CSV uploads.</text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">One priority list connects staff to household context</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">Live demo navigation: the daily workspace keeps technical model evidence out of staff screens.</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="507.871453" transform="rotate(-0 52.8 507.871453)">Source: donor_ops_hub/web/workspace.js and app.js. Navigation guide, not a screenshot. Sample donor records only; demo outreach is paused.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p885d218bf5">
+   <rect x="43.2" y="145.8" width="873.6" height="297"/>
+  </clipPath>
+ </defs>
+</svg>

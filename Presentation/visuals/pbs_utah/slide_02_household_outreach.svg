@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>One household receives one coordinated outreach plan</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>One household receives one coordinated outreach plan</dc:title>
+    <dc:description>Giving and context are combined across available linked members before household review. This prevents separate outreach plans for linked people.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 56.304 267.57 
+L 257.232 267.57 
+L 257.232 181.44 
+L 56.304 181.44 
+z
+" clip-path="url(#p66009409cd)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 56.304 407.16 
+L 257.232 407.16 
+L 257.232 321.03 
+L 56.304 321.03 
+z
+" clip-path="url(#p66009409cd)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 366.432 353.7 
+L 593.568 353.7 
+L 593.568 234.9 
+L 366.432 234.9 
+z
+" clip-path="url(#p66009409cd)" style="fill: #e9ebf9; stroke: #2638c4; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 707.136 371.52 
+L 903.696 371.52 
+L 903.696 217.08 
+L 707.136 217.08 
+z
+" clip-path="url(#p66009409cd)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 259.941338 225.794541 
+Q 311.833112 250.493029 362.008704 274.374681 
+" clip-path="url(#p66009409cd)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 357.880355 269.087269 
+L 362.008704 274.374681 
+L 355.301765 274.504913 
+z
+" clip-path="url(#p66009409cd)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 259.941338 362.805459 
+Q 311.833112 338.106971 362.008704 314.225319 
+" clip-path="url(#p66009409cd)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 355.301765 314.095087 
+L 362.008704 314.225319 
+L 357.880355 319.512731 
+z
+" clip-path="url(#p66009409cd)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 596.565935 294.3 
+Q 650.351077 294.3 702.235562 294.3 
+" clip-path="url(#p66009409cd)" style="fill: none; stroke: #2638c4; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 696.235562 291.3 
+L 702.235562 294.3 
+L 696.235562 297.3 
+z
+" clip-path="url(#p66009409cd)" style="fill: #2638c4; stroke: #2638c4; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="156.768" y="209.9714" transform="rotate(-0 156.768 209.9714)">Linked person A</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="156.768" y="244.456888" transform="rotate(-0 156.768 244.456888)">Gift records</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="156.768" y="349.5614" transform="rotate(-0 156.768 349.5614)">Linked person B</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="156.768" y="384.046888" transform="rotate(-0 156.768 384.046888)">Gift records</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="480" y="272.579" transform="rotate(-0 480 272.579)">One household</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(422.074844 311.945863)">Sum linked giving</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(415.30875 328.972512)">Keep shared history</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="805.416" y="264.7382" transform="rotate(-0 805.416 264.7382)">One outreach record</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(750.055297 310.204139)">One priority rank</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(739.031703 327.230788)">One assigned owner</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(741.368656 344.257436)">One contact history</text>
+   </g>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">One household receives one coordinated outreach plan</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">Available spouse links combine giving and context; the final outreach unit is the household.</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.381109)">Source: giving_growth_modeling.py household mapping and donor_ops_hub household workflow. Synthetic project; available links may not</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">represent full CRM householding.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p66009409cd">
+   <rect x="43.2" y="145.8" width="873.6" height="297"/>
+  </clipPath>
+ </defs>
+</svg>

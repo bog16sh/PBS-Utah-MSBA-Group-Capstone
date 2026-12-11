@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Gift and preference updates can pause outreach</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Gift and preference updates can pause outreach</dc:title>
+    <dc:description>A payment or preference change can restrict contact immediately while preserving list order. This separation supports a stable review process without ignoring new donor information.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 56.304 267.57 
+L 309.648 267.57 
+L 309.648 175.5 
+L 56.304 175.5 
+z
+" clip-path="url(#p08634be3d8)" style="fill: #e9ebf9; stroke: #2638c4; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 56.304 413.1 
+L 309.648 413.1 
+L 309.648 321.03 
+L 56.304 321.03 
+z
+" clip-path="url(#p08634be3d8)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 383.904 413.1 
+L 584.832 413.1 
+L 584.832 321.03 
+L 383.904 321.03 
+z
+" clip-path="url(#p08634be3d8)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 672.192 341.82 
+L 903.696 341.82 
+L 903.696 223.02 
+L 672.192 223.02 
+z
+" clip-path="url(#p08634be3d8)" style="fill: #e9ebf9; stroke: #2638c4; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 312.638036 221.792194 
+Q 490.921357 237.127617 667.311013 252.300151 
+" clip-path="url(#p08634be3d8)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 661.590189 248.796985 
+L 667.311013 252.300151 
+L 661.075985 254.77491 
+z
+" clip-path="url(#p08634be3d8)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 312.643802 367.065 
+Q 346.77554 367.065 379.006621 367.065 
+" clip-path="url(#p08634be3d8)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 373.006621 364.065 
+L 379.006621 367.065 
+L 373.006621 370.065 
+z
+" clip-path="url(#p08634be3d8)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 587.372713 365.467021 
+Q 628.512707 339.592055 668.043809 314.729001 
+" clip-path="url(#p08634be3d8)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 661.367653 315.383928 
+L 668.043809 314.729001 
+L 664.562057 320.462883 
+z
+" clip-path="url(#p08634be3d8)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="182.976" y="205.6946" transform="rotate(-0 182.976 205.6946)">Ranked review list</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(125.285453 234.102163)">1,000 households</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(117.466156 251.128812)">Stable priority order</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="182.976" y="351.2246" transform="rotate(-0 182.976 351.2246)">Operational updates</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="182.976" y="388.145488" transform="rotate(-0 182.976 388.145488)">Gifts, activity, preferences</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="484.368" y="351.2246" transform="rotate(-0 484.368 351.2246)">Contact checks</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="484.368" y="388.145488" transform="rotate(-0 484.368 388.145488)">Consent and cooldowns</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="787.944" y="260.699" transform="rotate(-0 787.944 260.699)">Staff workspace</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(723.728063 300.065863)">Review priority plus</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(732.950953 317.092512)">current eligibility</text>
+   </g>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">Gift and preference updates can pause outreach</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">A stable review list is combined with current contact restrictions.</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.381109)">Source: donor_ops_hub/store.py and jobs.py. CSV updates and contact guards are implemented. Unattended scheduling and live fiscal-year</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">feature refresh remain deployment work.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p08634be3d8">
+   <rect x="43.2" y="145.8" width="873.6" height="297"/>
+  </clipPath>
+ </defs>
+</svg>

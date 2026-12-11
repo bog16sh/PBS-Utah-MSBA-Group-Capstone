@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>PBS Utah: donor outreach priorities</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>PBS Utah: donor outreach priorities</dc:title>
+    <dc:description>Opening slide with the project team and a clearly labeled synthetic historical result. The $34.3k is average observed direct-giving growth in selected validation lists; it is not predicted outreach revenue.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 609.6 475.2 
+L 960 475.2 
+L 960 0 
+L 609.6 0 
+z
+" style="fill: #e9ebf9"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 27px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="57.6" y="69.115781" transform="rotate(-0 57.6 69.115781)">PBS Utah</text>
+  </g>
+  <g id="text_2">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="57.6" y="92.818125" transform="rotate(-0 57.6 92.818125)">MSBA Capstone  ·  November 2026</text>
+  </g>
+  <g id="text_3">
+   <text style="font-weight: 700; font-size: 42px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(57.6 193.913437)">Donor outreach</text>
+   <text style="font-weight: 700; font-size: 42px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(57.6 238.391175)">priorities</text>
+  </g>
+  <g id="text_4">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(59.52 301.817344)">A household ranking and shared workspace</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(59.52 324.728828)">for fundraising staff.</text>
+  </g>
+  <g id="text_5">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="59.52" y="394.458281" transform="rotate(-0 59.52 394.458281)">Presented by</text>
+  </g>
+  <g id="text_6">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="59.52" y="422.877656" transform="rotate(-0 59.52 422.877656)">Bogdan Shalimov</text>
+  </g>
+  <g id="text_7">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="321.6" y="422.877656" transform="rotate(-0 321.6 422.877656)">Chance Hansen</text>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="59.52" y="447.717656" transform="rotate(-0 59.52 447.717656)">Anna Reimers</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="321.6" y="447.717656" transform="rotate(-0 321.6 447.717656)">Matthew Lebrecht</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="648" y="69.277969" transform="rotate(-0 648 69.277969)">Synthetic validation result</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 56px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2638c4" x="648" y="155.95125" transform="rotate(-0 648 155.95125)">+$34.3k</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(650.88 226.217344)">Average direct-giving</text>
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(650.88 246.678172)">growth in the selected lists</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(650.88 283.657969)">1,000 households per list</text>
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(650.88 301.178516)">Three historical validation years</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(650.88 370.918125)">Observed change,</text>
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(650.88 386.272875)">not an outreach revenue forecast.</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.381109)">Source: outputs/donation_value/cv_average.csv. FY2022–FY2024 validation means; declines included. Direct giving is a hard-credit proxy.</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">Synthetic records; no promised or outreach-caused revenue.</text>
+  </g>
+ </g>
+</svg>

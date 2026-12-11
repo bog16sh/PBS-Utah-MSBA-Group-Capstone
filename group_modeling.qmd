@@ -1,0 +1,29 @@
+---
+title: "PBS Utah Donor Prospect Analytics: Group Modeling Report"
+subtitle: "Dollar-growth prioritization · 1,000 unique households"
+author: "Chance Hansen, Matthew Lebrecht, Anna Reimers, Bogdan Shalimov"
+date: last-modified
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-fold: true
+    code-summary: "Show code"
+    code-tools: true
+    embed-resources: true
+    theme: cosmo
+execute:
+  echo: true
+  warning: false
+  message: false
+  error: false
+jupyter: python3
+---
+
+This is the current executable group analysis. The primary business objective is
+household donation-dollar growth, evaluated at the team's chosen review capacity
+of **1,000 households**. The earlier major-upgrade and capacity explorations are
+archived; individual notebooks remain intact.
+
+{{< include _donation_value_body.qmd >}}

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Dollar-growth ranking leads in all three validation years</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Dollar-growth ranking leads in all three validation years</dc:title>
+    <dc:description>The dollar-growth ranking exceeds the any-increase ranking in every validation year. The selected ranking’s gain declines across these three years, so stability remains a limitation.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 86.4 421.2 
+L 700.8 421.2 
+L 700.8 156.6 
+L 86.4 156.6 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="128.675229" y="442.597656" transform="rotate(-0 128.675229 442.597656)">FY2022</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="410.510092" y="442.597656" transform="rotate(-0 410.510092 442.597656)">FY2023</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="692.344954" y="442.597656" transform="rotate(-0 692.344954 442.597656)">FY2024</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 86.4 421.2 
+L 700.8 421.2 
+" clip-path="url(#pc7fa28e870)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5"/>
+     <g id="text_4">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #0a145a" x="76.4" y="426.898828" transform="rotate(-0 76.4 426.898828)">$0k</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 86.4 312.251102 
+L 700.8 312.251102 
+" clip-path="url(#pc7fa28e870)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_5">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #0a145a" x="76.4" y="317.949931" transform="rotate(-0 76.4 317.949931)">$20k</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 86.4 203.302205 
+L 700.8 203.302205 
+" clip-path="url(#pc7fa28e870)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.9; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_6">
+      <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #0a145a" x="76.4" y="209.001033" transform="rotate(-0 76.4 209.001033)">$40k</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_10">
+    <path d="M 128.675229 196.962712 
+L 410.510092 238.791034 
+L 692.344954 267.304406 
+" clip-path="url(#pc7fa28e870)" style="fill: none; stroke: #2638c4; stroke-width: 3.4; stroke-linecap: square"/>
+    <defs>
+     <path id="m06d84e25f2" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #2638c4"/>
+    </defs>
+    <g clip-path="url(#pc7fa28e870)">
+     <use xlink:href="#m06d84e25f2" x="128.675229" y="196.962712" style="fill: #2638c4; stroke: #2638c4"/>
+     <use xlink:href="#m06d84e25f2" x="410.510092" y="238.791034" style="fill: #2638c4; stroke: #2638c4"/>
+     <use xlink:href="#m06d84e25f2" x="692.344954" y="267.304406" style="fill: #2638c4; stroke: #2638c4"/>
+    </g>
+   </g>
+   <g id="line2d_11">
+    <path d="M 128.675229 371.790696 
+L 410.510092 362.585493 
+L 692.344954 359.369405 
+" clip-path="url(#pc7fa28e870)" style="fill: none; stroke: #8890a8; stroke-width: 2.2; stroke-linecap: square"/>
+    <defs>
+     <path id="m6fe76b6f08" d="M 0 4 
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
+C 3.578535 2.078319 4 1.060812 4 0 
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
+C 2.078319 -3.578535 1.060812 -4 0 -4 
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427 
+C -3.578535 -2.078319 -4 -1.060812 -4 0 
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427 
+C -2.078319 3.578535 -1.060812 4 0 4 
+z
+" style="stroke: #8890a8"/>
+    </defs>
+    <g clip-path="url(#pc7fa28e870)">
+     <use xlink:href="#m6fe76b6f08" x="128.675229" y="371.790696" style="fill: #8890a8; stroke: #8890a8"/>
+     <use xlink:href="#m6fe76b6f08" x="410.510092" y="362.585493" style="fill: #8890a8; stroke: #8890a8"/>
+     <use xlink:href="#m6fe76b6f08" x="692.344954" y="359.369405" style="fill: #8890a8; stroke: #8890a8"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; fill: #2638c4" transform="translate(726.165138 262.986515)">Dollar-growth ranking</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; fill: #2638c4" transform="translate(726.165138 279.900421)">$28.3k</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="128.675229" y="183.962712" transform="rotate(-0 128.675229 183.962712)">$41.2k</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="410.510092" y="225.791034" transform="rotate(-0 410.510092 225.791034)">$33.5k</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; fill: #8890a8" transform="translate(726.165138 355.051515)">Any-increase ranking</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; fill: #8890a8" transform="translate(726.165138 371.965421)">$11.4k</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #8890a8" x="128.675229" y="358.790696" transform="rotate(-0 128.675229 358.790696)">$9.1k</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #8890a8" x="410.510092" y="349.585493" transform="rotate(-0 410.510092 349.585493)">$10.8k</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">Dollar-growth ranking leads in all three validation years</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">Net hard-credit change at a fixed 1,000-household review capacity</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.381109)">Source: outputs/donation_value/fold_metrics.csv. The three years provide limited historical evidence; they do not establish performance on</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">real PBS data.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc7fa28e870">
+   <rect x="86.4" y="156.6" width="614.4" height="264.6"/>
+  </clipPath>
+ </defs>
+</svg>

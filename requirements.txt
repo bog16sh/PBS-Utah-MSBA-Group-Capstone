@@ -1,0 +1,14 @@
+# Analysis environment. The standard-library dashboard needs no pip install.
+# Python 3.11-3.13; Python 3.13 matches the saved analysis environment.
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.7.2
+threadpoolctl>=3.5,<4
+matplotlib>=3.9,<4
+duckdb>=1.1,<2
+ipykernel>=6.29,<8
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+nbconvert>=7.16,<8
+pypdf>=5,<7
+Pillow>=11,<13

@@ -1,0 +1,257 @@
+All records and outcomes in this analysis are **synthetic**. Project cultivation
+data was invented. The results demonstrate a comparison method; they are not
+facts about PBS donors or a forecast of revenue caused by outreach.
+
+## Decision and comparison contract
+
+The user wants to increase overall donation dollars and prioritize larger gifts.
+Those objectives can differ: retaining a $600 gift yields more dollars than
+growing $5 to $10, but produces no year-over-year growth.
+
+- Unit: household, using the existing connected-spouse mapping and household sums.
+- Capacity: **1,000 households**, selected by the team as the review capacity.
+  Rank determines review order; this is not a claim that contacting every record
+  is optimal or that every record is eligible for contact.
+- Scope: the existing active $1–$1,199 person panel; linked members can take a
+  household above that cap. This does not represent the full PBS donor universe.
+- Primary metric: mean signed **hard-credit dollar change at 1,000 households**
+  across score FY2022, FY2023 and FY2024. Declines and lapses remain in the totals.
+- Secondary metrics: next-year hard-credit giving, recognized giving change,
+  meaningful increases, larger future gifts, and composition of the chosen list.
+- Meaningful growth: at least $25 **and** at least 10% in recognized household giving.
+- Baselines: descending current recognized giving and current hard-credit giving.
+- Learned candidates: any-increase probability, meaningful-increase probability,
+  signed hard-credit growth, and next-year hard-credit dollars. All use the same
+  historical features and fixed, restricted boosting structure.
+- Known FY2025→FY2026 shock outcomes are a descriptive stress check. There is no
+  new untouched test set; all selection evidence is exploratory.
+
+```{python}
+from pathlib import Path
+import html
+import pandas as pd
+from IPython.display import HTML, Image, display
+from donation_value_modeling import run_analysis
+
+result = run_analysis()
+average = result['average']
+selected = result['manifest']['selected_specification']
+money = lambda v: f"-${abs(v):,.0f}" if v < 0 else f"${v:,.0f}"
+
+def show_table(frame, columns, labels, dollars=(), counts=(), rates=()):
+    table = frame[columns].copy()
+    for column in dollars:
+        table[column] = table[column].map(money)
+    for column in counts:
+        table[column] = table[column].map(lambda v: f'{v:,.0f}')
+    for column in rates:
+        table[column] = table[column].map(lambda v: f'{v:.1%}')
+    table.columns = labels
+    display(HTML(table.to_html(index=False, escape=True)))
+
+def cv_at(capacity):
+    return average.loc[average.capacity.eq(capacity)].sort_values('net_hard_change', ascending=False)
+```
+
+## Historical dollar comparison
+
+Numbers below are **mean observed outcomes per validation fold**, with fractional
+tie handling. Hard credit is a positive-payment ledger proxy. This analysis does
+not model refunds, contact costs, or audited net station receipts.
+
+```{python}
+primary = cv_at(1000).loc[lambda d: ~d.specification.str.contains('sensitivity')]
+show_table(primary,
+ ['specification','net_hard_change','next_hard_giving','net_recognized_change','increases','meaningful_increases'],
+ ['Ranking','Hard-credit change','Next-year hard giving','Recognized change','Any increases','Meaningful increases'],
+ dollars=['net_hard_change','next_hard_giving','net_recognized_change'],
+ counts=['increases','meaningful_increases'])
+display(Image(filename='outputs/donation_value/value_comparison.png'))
+```
+
+The primary winner identifies households whose **own hard-credit giving grows**.
+This is not evidence that contacting them causes that growth. A list targeting
+next-year gift dollars instead favors established larger givers, even when their
+giving falls from its current level. A declining high-value household may still
+deserve retention outreach; this comparison cannot estimate its treatment effect.
+
+## One ranked list of 1,000 households
+
+The project uses one shared review capacity. Former-major and recurring status
+are tags within that list. Larger established donors remain visible through a
+separate ranking comparison for retention review, without creating a second
+contact quota or duplicate household outreach.
+
+```{python}
+winner = average.loc[average.specification.eq(selected) & average.capacity.eq(1000)]
+show_table(winner,
+ ['capacity','net_hard_change','next_hard_giving','net_recognized_change','current_150plus','current_hard_150plus','current_10orless'],
+ ['Capacity','Hard-credit change','Next-year hard giving','Recognized change','Current recognized ≥$150','Current hard ≥$150','Current recognized ≤$10'],
+ dollars=['net_hard_change','next_hard_giving','net_recognized_change'],
+ counts=['capacity','current_150plus','current_hard_150plus','current_10orless'])
+display(Image(filename='outputs/donation_value/fold_comparison.png'))
+```
+
+## Credit-mix warning and sensitivity
+
+The first six-policy run showed that the hard-credit-growth winner could have
+declining recognized giving. Two recognized-dollar regression targets were then
+added as **post-comparison accounting sensitivities**. They were excluded from
+the frozen primary selection. They use the same fixed architecture, not tuned
+hyperparameters. Their results remain exploratory.
+
+```{python}
+show_table(cv_at(1000),
+ ['specification','net_hard_change','net_recognized_change','current_hard_150plus','soft_dominant'],
+ ['Ranking','Hard-credit change','Recognized change','Current hard ≥$150','Soft-credit dominant'],
+ dollars=['net_hard_change','net_recognized_change'],
+ counts=['current_hard_150plus','soft_dominant'])
+```
+
+Soft-credit dominant means recognized soft credit exceeds hard credit at scoring.
+Changing credit mix may explain part of hard-credit growth. It does not establish
+that station revenue rises by the same amount. Larger **recognized** donors must
+not be presented as larger direct-paying donors without that distinction.
+
+## Variation, uncertainty and concentration
+
+```{python}
+folds = result['cv'].loc[lambda d: d.specification.eq(selected) & d.capacity.eq(1000)]
+show_table(folds,
+ ['score_fy','net_hard_change','net_recognized_change','net_hard_without_largest_growth'],
+ ['Score FY','Hard-credit change','Recognized change','Hard change excluding largest-growth household'],
+ dollars=['net_hard_change','net_recognized_change','net_hard_without_largest_growth'])
+intervals = result['intervals'].loc[lambda d: d.metric.eq('hard_delta') &
+    d.capacity.eq(1000) & ~d.comparison.eq(selected+' minus '+selected)]
+show_table(intervals,
+ ['comparison','low_95','high_95','draws'],
+ ['Comparison: observed hard-credit change','95% low','95% high','Bootstrap draws'],
+ dollars=['low_95','high_95'],counts=['draws'])
+```
+
+The paired bootstrap resamples households jointly across folds and keeps model
+fits fixed. It is conditional on the selected specification, excluding model
+training and selection uncertainty. Excluding the single largest positive-growth
+household keeps the original list fixed and removes its contribution; it does not
+reselect a favorable replacement.
+
+## Accuracy of household dollar-change predictions
+
+Ranking performance and the accuracy of individual dollar estimates are different
+questions. This additional audit uses the **same frozen specification and temporal
+folds**, after the model was selected. It is not an independent final test and does
+not choose a replacement model. The no-change forecast repeats current giving;
+it does not predict zero donations. Other constant forecasts use only completed
+training outcomes. All methods are checked on the same households within each scope.
+
+```{python}
+from prediction_accuracy import run_audit
+accuracy = run_audit()
+errors = accuracy['average']
+for scope in ['All eligible households', 'Same model-selected 1000']:
+    display(HTML('<h3>' + html.escape(scope) + '</h3>'))
+    show_table(errors.loc[errors.scope.eq(scope)],
+     ['method','mae','rmse','bias'],
+     ['Forecast','Mean absolute error / household','RMSE / household','Bias: predicted minus actual'],
+     dollars=['mae','rmse','bias'])
+selected_errors = errors.loc[errors.scope.eq('Same model-selected 1000')].set_index('method')
+model_error = selected_errors.loc['Selected growth model']
+no_change_error = selected_errors.loc['No change']
+display(HTML(f'<p>The model average absolute error on the selected list is '
+             f'<b>{money(model_error.mae)}</b> per household, compared with '
+             f'<b>{money(no_change_error.mae)}</b> for no change. Its RMSE is '
+             f'<b>{money(model_error.rmse)}</b>, compared with '
+             f'<b>{money(no_change_error.rmse)}</b>. '
+             'The model improves the large-error-sensitive measure but does not beat '
+             'no change on average absolute error. Use the scores for exploratory '
+             'review ordering, not precise individual donation forecasts.</p>'))
+show_table(accuracy['folds'].loc[lambda d: d.scope.eq('Same model-selected 1000') &
+    d.method.isin(['Selected growth model','No change'])],
+ ['score_fy','method','mae','rmse','bias'],
+ ['Score FY','Forecast','MAE / household','RMSE / household','Bias / household'],
+ dollars=['mae','rmse','bias'])
+show_table(accuracy['intervals'],
+ ['scope','metric','low_95','high_95'],
+ ['Scope: model minus no change','Error measure','Conditional 95% low','Conditional 95% high'],
+ dollars=['low_95','high_95'])
+```
+
+MAE is the average absolute dollar miss. RMSE gives large mistakes greater weight.
+Negative bias means underprediction. Validation years receive equal weight, and
+combined RMSE is the square root of mean yearly squared error. The selected-list
+evaluation uses the same fractional tie weights as the original ranking comparison.
+The conditional bootstrap resamples households jointly across years with fits and
+list weights held fixed; it excludes training and selection uncertainty. Outliers
+remain in the errors. Full household-year predictions, large misses and provenance
+are saved under `outputs/prediction_accuracy/`. The later synthetic shock is evaluated
+separately and is never included in these validation averages.
+
+## Previously observed stress period
+
+```{python}
+show_table(result['stress'].loc[lambda d: d.capacity.eq(1000)],
+ ['specification','net_hard_change','next_hard_giving','net_recognized_change'],
+ ['Ranking','Hard-credit change','Next-year hard giving','Recognized change'],
+ dollars=['net_hard_change','next_hard_giving','net_recognized_change'])
+```
+
+## Current historical preview
+
+This is a deterministic FY2025 ranking using only features available by June 30,
+2025. No future outcomes enter the exported household ranking. It is a review
+preview; it does not change operational enrollment, consent, or contact exports.
+
+```{python}
+ranking = pd.read_csv('outputs/donation_value/household_rankings.csv')
+# Record-level preview omitted from the public sponsor handoff; exports stay local.
+review = pd.read_csv('outputs/donation_value/household_review_list.csv')
+assert len(review) == 1000 and review.household_id.is_unique
+display(HTML(f'<p>The current review list contains <b>{len(review):,}</b> unique households: '
+             f'<b>{review.current.ge(150).sum()}</b> with recognized giving ≥$150 and '
+             f'<b>{review.current_hard.ge(150).sum()}</b> with hard giving ≥$150. '
+             'These are score-date composition counts, separate from CV means.</p>'))
+```
+
+## Specifications and reproducibility
+
+```{python}
+show_table(result['specifications'],
+ ['specification','training_target','choices','validation_net_hard_1000','status'],
+ ['Specification','Training target','Fixed choices','Validation hard-credit change','Status'],
+ dollars=['validation_net_hard_1000'])
+display(HTML('<details><summary>Full comparison source code</summary><pre><code>' +
+             html.escape(Path('donation_value_modeling.py').read_text()) + '</code></pre></details>'))
+display(HTML('<details><summary>Full prediction-error audit source code</summary><pre><code>' +
+             html.escape(Path('prediction_accuracy.py').read_text()) + '</code></pre></details>'))
+import inspect
+import giving_growth_modeling as household_features
+feature_source = '\n\n'.join(inspect.getsource(fn) for fn in
+    [household_features.household_mapping, household_features.build_panel,
+     household_features.fractional_weights, household_features.evaluate])
+display(HTML('<details><summary>Shared household feature and evaluation code</summary><pre><code>' +
+             html.escape(feature_source) + '</code></pre></details>'))
+display(HTML('<pre>'+html.escape(__import__('json').dumps(result['manifest'],indent=2))+'</pre>'))
+```
+
+Assumptions, rationale, confidence and validation plans are saved in
+`outputs/donation_value/ASSUMPTIONS.md` and `assumptions.json`. Stakeholder review
+remains pending. Original research notebooks and the earlier giving-growth
+comparison remain separate.
+
+## Product use and measurement
+
+Weekly imports update gifts, activity, consent and restrictions. Monthly ranking
+refreshes should preserve a stable list of up to 1,000 households. Annual model
+review requires newly completed outcomes. The current demonstration has a fixed
+historical scoring date and does not claim a live real-data connection.
+
+Every contact workflow must check household-level consent, opt-outs, preferences,
+recent contact, donation cooldowns and any holdout assignment. A ranked review
+record is not automatically an approved contact. The prior pilot remains
+archived. A replacement randomized household experiment requires an explicit
+protocol and complete follow-up; predictive dollar growth is not a treatment
+effect or a forecast of additional revenue.
+
+The original individual notebooks retain the earlier contact-by-giving-half
+analysis and invented cultivation examples. Their thresholds and historical
+comparisons are not current model-selection rules.

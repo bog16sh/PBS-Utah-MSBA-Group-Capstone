@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Average forecast miss is $51 versus $44 for no change</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Average forecast miss is $51 versus $44 for no change</dc:title>
+    <dc:description>The model has higher average absolute error than no change ($51 versus $44), but lower RMSE ($108 versus $120). These are dollar-change forecast errors on the same selected households, not a percent-accuracy or outreach-effect measure.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 211.2 340.2 
+L 451.2 340.2 
+L 451.2 189 
+L 211.2 189 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 211.2 340.2 
+L 211.2 189 
+" clip-path="url(#p80788c38b6)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="211.2" y="356.558281" transform="rotate(-0 211.2 356.558281)">$0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 291.2 340.2 
+L 291.2 189 
+" clip-path="url(#p80788c38b6)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="291.2" y="356.558281" transform="rotate(-0 291.2 356.558281)">$50</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 371.2 340.2 
+L 371.2 189 
+" clip-path="url(#p80788c38b6)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="371.2" y="356.558281" transform="rotate(-0 371.2 356.558281)">$100</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 451.2 340.2 
+L 451.2 189 
+" clip-path="url(#p80788c38b6)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="451.2" y="356.558281" transform="rotate(-0 451.2 356.558281)">$150</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9"/>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #0a145a" x="199.2" y="221.857876" transform="rotate(-0 199.2 221.857876)">No change</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10"/>
+     <g id="text_6">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #0a145a" x="199.2" y="317.979936" transform="rotate(-0 199.2 317.979936)">Growth model</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 211.2 195.872727 
+L 282.235291 195.872727 
+L 282.235291 237.205213 
+L 211.2 237.205213 
+z
+" clip-path="url(#p80788c38b6)" style="fill: #8890a8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 211.2 291.994787 
+L 292.628235 291.994787 
+L 292.628235 333.327273 
+L 211.2 333.327273 
+z
+" clip-path="url(#p80788c38b6)" style="fill: #2638c4"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="287.035291" y="222.05772" transform="rotate(-0 287.035291 222.05772)">$44</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="297.428235" y="318.17978" transform="rotate(-0 297.428235 318.17978)">$51</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 662.4 340.2 
+L 902.4 340.2 
+L 902.4 189 
+L 662.4 189 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_5">
+     <g id="line2d_11">
+      <path d="M 662.4 340.2 
+L 662.4 189 
+" clip-path="url(#p60e3aeac5a)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="662.4" y="356.558281" transform="rotate(-0 662.4 356.558281)">$0</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_13">
+      <path d="M 742.4 340.2 
+L 742.4 189 
+" clip-path="url(#p60e3aeac5a)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="742.4" y="356.558281" transform="rotate(-0 742.4 356.558281)">$50</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_15">
+      <path d="M 822.4 340.2 
+L 822.4 189 
+" clip-path="url(#p60e3aeac5a)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="822.4" y="356.558281" transform="rotate(-0 822.4 356.558281)">$100</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_17">
+      <path d="M 902.4 340.2 
+L 902.4 189 
+" clip-path="url(#p60e3aeac5a)" style="fill: none; stroke: #d3d7f3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="902.4" y="356.558281" transform="rotate(-0 902.4 356.558281)">$150</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_3">
+     <g id="line2d_19"/>
+     <g id="text_13">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #0a145a" x="650.4" y="221.857876" transform="rotate(-0 650.4 221.857876)">No change</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_20"/>
+     <g id="text_14">
+      <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #0a145a" x="650.4" y="317.979936" transform="rotate(-0 650.4 317.979936)">Growth model</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 662.4 195.872727 
+L 855.186986 195.872727 
+L 855.186986 237.205213 
+L 662.4 237.205213 
+z
+" clip-path="url(#p60e3aeac5a)" style="fill: #8890a8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 662.4 291.994787 
+L 835.417186 291.994787 
+L 835.417186 333.327273 
+L 662.4 333.327273 
+z
+" clip-path="url(#p60e3aeac5a)" style="fill: #2638c4"/>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="859.986986" y="222.05772" transform="rotate(-0 859.986986 222.05772)">$120</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="840.217186" y="318.17978" transform="rotate(-0 840.217186 318.17978)">$108</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">Average forecast miss is $51 versus $44 for no change</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">Same model-selected 1,000 households · next-year direct-giving change · lower errors are better</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="96" y="145.8" transform="rotate(-0 96 145.8)">Average absolute miss (MAE)</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="96" y="398.677969" transform="rotate(-0 96 398.677969)">The model has a higher average dollar miss.</text>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="547.2" y="145.8" transform="rotate(-0 547.2 145.8)">Large-error measure (RMSE)</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(547.2 398.677969)">The model improves the measure that gives</text>
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(547.2 414.71682)">large misses more weight.</text>
+  </g>
+  <g id="text_23">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="96" y="456.3" transform="rotate(-0 96 456.3)">Use the scores to guide reviews; individual dollar amounts remain uncertain.</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.381109)">Source: outputs/prediction_accuracy/average_errors.csv. Equal-year averages across FY2022–FY2024; RMSE uses mean yearly squared error. No</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">change repeats current giving. Synthetic, post-selection evidence; no independent final test.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p80788c38b6">
+   <rect x="211.2" y="189" width="240" height="151.2"/>
+  </clipPath>
+  <clipPath id="p60e3aeac5a">
+   <rect x="662.4" y="189" width="240" height="151.2"/>
+  </clipPath>
+ </defs>
+</svg>

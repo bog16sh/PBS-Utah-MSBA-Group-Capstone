@@ -1,0 +1,922 @@
+---
+title: "PBS Utah Donor Prospect Analytics: Group EDA"
+subtitle: "What the donor history can and cannot tell us about the next mid-tier donor"
+author:
+  - Anna Reimers
+  - Matthew Lebrecht
+  - Bogdan Shalimov
+  - Chance Hansen
+date: 2026-10-11
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-fold: show
+    code-tools: true
+    embed-resources: true
+    theme: cosmo
+    fig-width: 9
+    fig-height: 4.6
+execute:
+  echo: true
+  warning: false
+  message: false
+jupyter: python3
+---
+
+**Sponsor handoff note.** This is the historical group EDA, which explored earlier tier-upgrade targets. The final group modeling report documents the later dollar-growth objective. All donor records and outcomes are synthetic, and the cultivation tables were invented for the project. Associations in these tables do not establish real donor behavior or an effect of outreach.
+
+
+> All data in this notebook is **synthetic** and was released by the course. No row is a real person or gift. Results test whether the analytical approach is feasible; they are not estimates of the lift PBS Utah should expect on real data.
+
+# Introduction & Problem Framing
+
+**Business problem.** PBS Utah faces a roughly $2 million annual funding gap after the 2025 loss of federal funding. University resources already identify $25K+ prospects, but there is no repeatable way to find **mid-tier prospects ($2,000–$15,000)** for a Major Gifts team that can only review a few hundred names per year (8 officers × 125 = about 1,000 donors).
+
+**Analytic problem.** Rank current non-major donors by their likelihood of moving into a higher giving tier, so fundraisers know whom to review first. This is a supervised, rare-event **ranking** problem, not a classification-accuracy problem.
+
+**Unit of analysis.** One person in one fiscal year *t* (July–June), scored as of June 30 of *t*. The same person appears in several score years, so rows are not independent.
+
+**Eligible population.** People with positive recognized giving between $1 and $1,199 in *t*, i.e. below PBS Utah's $1,200 major-donor line.
+
+**Target variable.** Recognized giving of **at least $2,000 in *t + 1*** (primary). Recognized giving = positive person-linked payments + deduplicated positive soft credits.
+
+## How the EDA changed our framing
+
+The business problem statement asked for lists at $2K, $5K and $10K over one-year and three-year horizons, and suggested a ~1% baseline. Looking at the data sharpened this in five ways:
+
+1. **Only the $2K one-year target is modelable.** It has 112 events in 160,919 eligible donor-years (0.07%, about 14× rarer than the assumed 1%). The $5K and $10K tiers have 13 and 9 events in total. We keep them as reported tiers, not separate models, and add ≥$1,200 as a secondary target.
+2. **About half of the "upgraders" are former major donors returning,** not first-time progressions. The sponsor needs to decide whether these belong in the same list.
+3. **The outcome is partly caused by the cultivation program.** Most ≥$2K events come from donors officers already selected, and contact roughly doubles conversion. The officers' selection, not a random baseline, is the real benchmark.
+4. **Every ≥$2K event includes a soft credit,** so whether sponsor/DAF-routed gifts count toward a tier decides whether the target exists at all.
+5. **FY2025 → FY2026 is a shock year** (closure response), so it is a stress test rather than a normal-year estimate.
+
+# Guiding Questions
+
+Each question maps to a section. Questions Q6–Q8 were added during exploration as earlier findings raised them.
+
+| # | Question | Why it matters for modeling | Section |
+|---|---|---|---|
+| Q1 | Which records can be trusted, and which fields would leak the answer? | Determines cleaning rules and the excluded-feature list | [4](#sec-quality) |
+| Q2 | How rare is movement from <$1,200 to each tier ($1,200 / $2K / $5K / $10K), over 1 and 3 years? | Decides which target and horizon have enough events | [5](#sec-target) |
+| Q3 | Do current giving level and gift channel (recurring, outright, soft credit/DAF) relate to upgrading? | Core RFM and channel predictors | [6](#sec-predictors) |
+| Q4 | Do tenure and year-over-year momentum relate to upgrading? | Tests whether legacy history is needed and how to encode trend | [6](#sec-predictors) |
+| Q5 | Do recurring value, solicitation volume and Passport viewing add signal, and how should missing Passport be handled? | Passport is missing for about half of donors | [6](#sec-predictors) |
+| Q6 | *Added:* the "down >10%" momentum group upgraded surprisingly often. Are upgraders mostly former major donors returning? | Changes what the target means and who goes on the list | [7](#sec-former) |
+| Q7 | *Added:* the cultivation table has a randomized holdout. Did fundraiser contact change giving, and how much of the target does it explain? | If contact causes upgrades, the label is contaminated and the officers set the benchmark | [8](#sec-cult) |
+| Q8 | *Added:* the FY2026 event rate is double earlier years. Is the ranking signal stable across years? | Determines the validation design | [9](#sec-stability) |
+| Q9 | How much ranking signal do simple rules capture at fundraiser capacity? | Sets the bar the baseline model must beat | [10](#sec-baseline) |
+
+# Setup & Description of the Data
+
+```{python}
+#| label: setup
+#| code-summary: "Setup: paths, data download, DuckDB connection, plotting style"
+import os
+import urllib.request
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import duckdb
+import matplotlib.pyplot as plt
+from IPython.display import display
+
+# Set PBS_TABLES to override; otherwise tables are downloaded next to this notebook.
+TABLE_DIR = Path(os.environ.get("PBS_TABLES", "donor_prediction_capstone_project/tables"))
+REPO = "jefftwebb/donor_prediction_capstone_project/main/tables/"
+LFS_FILES = {"unite_payments.csv", "team_approach_legacy_payments.csv",
+             "campaign_members.csv", "passport_viewing.csv"}
+ALL_FILES = sorted(LFS_FILES | {"constituents_w_memberships.csv", "soft_credits.csv", "campaign_codes.csv",
+                                "cultivation.csv", "officer_portfolios.csv"})
+
+# Large files are stored with Git LFS; a plain clone can leave tiny pointer files instead of data.
+TABLE_DIR.mkdir(parents=True, exist_ok=True)
+for f in ALL_FILES:
+    path = TABLE_DIR / f
+    is_stub = False
+    if path.exists():
+        with open(path, "rb") as fh:
+            is_stub = fh.read(40).startswith(b"version https://git-lfs")
+    if not path.exists() or is_stub:
+        host = "https://media.githubusercontent.com/media/" if f in LFS_FILES else "https://raw.githubusercontent.com/"
+        print("downloading", f)
+        urllib.request.urlretrieve(host + REPO + f, path)
+
+def src(name): return str(TABLE_DIR / name)
+con = duckdb.connect()
+con.execute("SET threads=4")
+q = lambda sql: con.execute(sql).df()
+
+pd.set_option("display.float_format", lambda v: f"{v:,.0f}" if abs(v) >= 100 else f"{v:,.3f}")
+pd.set_option("display.max_columns", 30)
+
+C1, C2, C3, GREY, INK, MUTED = "#2a78d6", "#eb6834", "#1baf7a", "#b9b8b2", "#0b0b0b", "#52514e"
+plt.rcParams.update({
+    "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GREY,
+    "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED,
+    "axes.titlesize": 12, "axes.titleweight": "bold", "axes.titlelocation": "left",
+    "axes.grid": True, "axes.grid.axis": "y", "grid.color": "#e6e5e0", "grid.linewidth": 0.8,
+    "lines.linewidth": 2, "legend.frameon": False, "figure.dpi": 110,
+})
+FY = lambda s: f"FY{s}"
+```
+
+```{python}
+#| label: load
+#| code-summary: "Load all nine sources into DuckDB (IDs stay strings; fiscal year = July–June)"
+con.execute(f"""
+CREATE TABLE cons AS SELECT * FROM read_csv('{src("constituents_w_memberships.csv")}', all_varchar=true);
+CREATE TABLE persons AS SELECT "Constituent ID" AS cid, "Spouse Constituent ID" AS spouse_id
+  FROM cons WHERE "Primary Constituent Type" <> 'Organization';
+
+CREATE TABLE pay_raw AS SELECT * FROM read_csv('{src("unite_payments.csv")}',
+  types={{'donor_id':'VARCHAR','payment_amount':'DOUBLE','credit_date':'DATE'}});
+CREATE TABLE pay AS SELECT donor_id AS cid, credit_date AS d, payment_amount AS amt,
+  pledge_gift_type, gift_type, tender_type, marketing_code,
+  year(credit_date) + (month(credit_date) >= 7)::INT AS fy
+  FROM pay_raw WHERE payment_amount > 0 AND donor_id IN (SELECT cid FROM persons);
+
+CREATE TABLE soft_raw AS SELECT * FROM read_csv('{src("soft_credits.csv")}',
+  types={{'Credit Amount':'DOUBLE','Credit Date':'DATE'}});
+CREATE TABLE soft AS SELECT DISTINCT * FROM soft_raw;
+CREATE TABLE softp AS SELECT "Soft Credit Constituent ID" AS cid, "Credit Date" AS d,
+  "Credit Amount" AS amt, "Hard Credit Org Type" AS org_type,
+  year("Credit Date") + (month("Credit Date") >= 7)::INT AS fy
+  FROM soft WHERE "Credit Amount" > 0 AND "Soft Credit Constituent ID" IN (SELECT cid FROM persons);
+
+CREATE TABLE legacy AS SELECT ta_account_id, gift_kind, gift_type,
+  CAST(gift_date AS DATE) AS d, CAST(payment_amount AS DOUBLE) AS amt,
+  CAST(constituent_id_1 AS VARCHAR) AS c1, CAST(constituent_id_2 AS VARCHAR) AS c2,
+  year(CAST(gift_date AS DATE)) + (month(CAST(gift_date AS DATE)) >= 7)::INT AS fy
+  FROM read_csv('{src("team_approach_legacy_payments.csv")}', all_varchar=true);
+
+CREATE TABLE codes AS SELECT * FROM read_csv('{src("campaign_codes.csv")}', all_varchar=true);
+CREATE TABLE members AS SELECT constituent_id AS cid, marketing_code,
+  year(CAST(campaign_start_date AS DATE)) + 1 AS fy          -- start date is July 1 of the FY
+  FROM read_csv('{src("campaign_members.csv")}', all_varchar=true);
+CREATE TABLE passport AS SELECT * FROM read_csv('{src("passport_viewing.csv")}',
+  types={{'constituent_id':'VARCHAR'}});
+CREATE TABLE cult AS SELECT * FROM read_csv('{src("cultivation.csv")}', types={{'synthetic_id':'VARCHAR'}});
+CREATE TABLE ports AS SELECT * FROM read_csv('{src("officer_portfolios.csv")}', all_varchar=true);
+""")
+```
+
+The project combines three source systems: **Unite** (current CRM, FY2021–FY2026), **Team Approach** (legacy system, before FY2021) and **Passport** (streaming engagement, consenting members only), plus campaign and cultivation records.
+
+```{python}
+#| label: tbl-sources
+#| tbl-cap: "Source tables: grain, size, coverage and role"
+q("""
+SELECT 'constituents' AS source, 'Constituent (people, 2 orgs, never-givers)' AS one_row_per,
+  count(*) AS rows, count(DISTINCT "Constituent ID") AS distinct_constituents,
+  'Snapshot at extract' AS coverage, 'Entity spine; spouse links' AS role FROM cons
+UNION ALL SELECT 'unite_payments', 'Payment', count(*), count(DISTINCT donor_id),
+  min(credit_date)::VARCHAR || ' to ' || max(credit_date)::VARCHAR, 'Main giving source (FY2021–26)' FROM pay_raw
+UNION ALL SELECT 'soft_credits', 'Recognition for an org-paid gift', count(*), count(DISTINCT "Soft Credit Constituent ID"),
+  min("Credit Date")::VARCHAR || ' to ' || max("Credit Date")::VARCHAR, 'DAF/sponsor gifts credited to a person' FROM soft_raw
+UNION ALL SELECT 'legacy_payments', 'Household gift', count(*), count(DISTINCT c1),
+  min(d)::VARCHAR || ' to ' || max(d)::VARCHAR, 'Pre-FY2021 history; up to 2 people per gift' FROM legacy
+UNION ALL SELECT 'campaign_codes', 'Marketing code', count(*), NULL, 'Catalog', 'Lookup for communication method' FROM codes
+UNION ALL SELECT 'campaign_members', 'Solicitation (no row key)', count(*), count(DISTINCT cid),
+  'FY' || min(fy)::VARCHAR || ' to FY' || max(fy)::VARCHAR, 'Who was solicited' FROM members
+UNION ALL SELECT 'passport_viewing', 'Constituent × FY × genre with viewing', count(*), count(DISTINCT constituent_id),
+  'FY' || min(fiscal_year)::VARCHAR || ' to FY' || max(fiscal_year)::VARCHAR, 'Optional engagement' FROM passport
+UNION ALL SELECT 'cultivation', 'Selected donor × FY', count(*), count(DISTINCT synthetic_id),
+  'FY' || min(fiscal_year)::VARCHAR || ' to FY' || max(fiscal_year)::VARCHAR, 'Treatment: contacted vs. random holdout' FROM cult
+UNION ALL SELECT 'officer_portfolios', 'Officer portfolio', count(*), NULL, 'Static', 'Capacity (125 each) and rollout' FROM ports
+""")
+```
+
+The key structural facts for modeling: payments are mostly monthly installments (so annual totals, not rows, are the unit); legacy gifts are recorded per **household**, not per person; Passport rows exist only when someone watched; and the cultivation table contains only donors officers selected, split into contacted and randomly held-out groups.
+
+| Role | Fields | Treatment |
+|---|---|---|
+| Keys / grouping | `Constituent ID`, `Spouse Constituent ID`, `ta_account_id` | Joins and household-safe validation only, never predictors |
+| Target inputs | payment amounts and dates, soft-credit amounts and dates | Build recognized giving per person-year |
+| Candidate predictors | giving level, gift count, gift mode, max gift, soft-credit/DAF history, tenure (incl. legacy), momentum, solicitation counts, Passport viewing | Computed only from records dated on or before the score date |
+| Excluded (leakage) | Sustainer flag, Annual Giving Group, Major Donor Class, Age, UofU snapshot fields, campaign `responded*` fields | End-of-extract snapshots or payment-derived outcomes (Section 4) |
+| Excluded (treatment / fairness) | cultivation `selected/contacted/holdout`, portfolio, gender, geography | Staff decisions or fairness concerns; cultivation used only for the causal check in Section 8 |
+
+# Data Quality & Missing Data {#sec-quality}
+
+**Q1: Which records can be trusted, and which fields would leak the answer?**
+
+## Anomalies in the giving tables
+
+```{python}
+#| label: tbl-dq
+#| tbl-cap: "Data-quality ledger: each check, its size, and the decision it forces"
+q("""
+SELECT 'Payments to non-person donors (2 orgs + SYN-ORPHAN)' AS check_,
+       count(*) FILTER (WHERE donor_id NOT IN (SELECT cid FROM persons)) AS rows_affected,
+       round(sum(payment_amount) FILTER (WHERE donor_id NOT IN (SELECT cid FROM persons))) AS dollars,
+       'Exclude from person-level giving; org dollars return to people as soft credits' AS decision FROM pay_raw
+UNION ALL SELECT 'Zero-dollar payments', count(*) FILTER (WHERE payment_amount = 0), 0,
+       'Exclude from giving totals (not gifts)' FROM pay_raw
+UNION ALL SELECT 'Negative payments', count(*) FILTER (WHERE payment_amount < 0), 0,
+       'None found' FROM pay_raw
+UNION ALL SELECT 'Exact-duplicate soft-credit rows', (SELECT count(*) FROM soft_raw) - (SELECT count(*) FROM soft),
+       (SELECT sum("Credit Amount") FROM soft_raw) - (SELECT sum("Credit Amount") FROM soft),
+       'Drop duplicates before summing (known export duplication)'
+UNION ALL SELECT 'Soft credits to SYN-ORPHAN', count(*) FILTER (WHERE "Soft Credit Constituent ID" = 'SYN-ORPHAN'),
+       round(sum("Credit Amount") FILTER (WHERE "Soft Credit Constituent ID" = 'SYN-ORPHAN')),
+       'Exclude: cannot be attributed to a person' FROM soft
+UNION ALL SELECT 'Legacy gifts linked to no constituent', count(*) FILTER (WHERE c1 IS NULL),
+       round(sum(amt) FILTER (WHERE c1 IS NULL)), 'Cannot inform person history; coverage limit' FROM legacy
+UNION ALL SELECT 'Legacy gifts linked to TWO constituents', count(*) FILTER (WHERE c2 IS NOT NULL),
+       round(sum(amt) FILTER (WHERE c2 IS NOT NULL)), 'Never sum per person (double count); use for tenure/counts only' FROM legacy
+""")
+```
+
+The giving tables are clean at the key level (no duplicate payment IDs, no negative amounts, valid links), so the real risks are **attribution**, not corruption. Org-paid gifts would be double-counted if both the payment and the soft credit were summed; about 18% of legacy gifts cannot be tied to anyone; and the 9,440 two-person legacy gifts would double-count household dollars if unpivoted. Our rule: recognized giving uses positive person payments plus deduplicated soft credits, and legacy history contributes only *tenure and counts*, never per-person dollars.
+
+## Missing values in the constituent profile
+
+```{python}
+#| label: tbl-missing
+#| tbl-cap: "Constituent fields with missing values"
+cons_df = q("SELECT * FROM cons")
+miss = (cons_df.isna().mean() * 100).round(1)
+miss[miss > 0].sort_values(ascending=False).rename("% missing").to_frame()
+```
+
+Missingness here is structural, not random: degree/employment fields are blank by design; spouse ID and marital status are missing for about 91% because most people have no linked spouse record (missing does *not* mean unmarried); city is missing for about a quarter of records. None of these fields will be imputed because none will be a predictor. Spouse ID is kept only to keep couples in the same validation fold.
+
+## Snapshot fields leak the outcome
+
+```{python}
+#| label: tbl-snapshot-leak
+#| tbl-cap: "Current 'Sustainer' flag vs. actual recurring payments in FY2026"
+q("""
+WITH rec26 AS (SELECT DISTINCT cid FROM pay WHERE fy = 2026 AND pledge_gift_type = 'Recurring')
+SELECT c."Sustainer PBS Utah" AS sustainer_flag,
+       count(*) FILTER (WHERE r.cid IS NOT NULL) AS recurring_payment_FY2026,
+       count(*) FILTER (WHERE r.cid IS NULL)     AS no_recurring_FY2026
+FROM cons c LEFT JOIN rec26 r ON c."Constituent ID" = r.cid GROUP BY 1 ORDER BY 1""")
+```
+
+The flag matches FY2026 behavior perfectly: it *is* the last year's outcome written down. The same is true of Annual Giving Group (`CD` = exactly the $1,200+ tiers) and Major Donor Class. Using any of them to score FY2022 donors would hand the model the answer, so **all snapshot fields are excluded**.
+
+## Campaign response fields are the payment table in disguise
+
+```{python}
+#| label: tbl-response-leak
+#| tbl-cap: "Do campaign 'responses' simply restate payments?"
+con.execute(f"""
+CREATE TABLE resp AS SELECT constituent_id AS cid, marketing_code AS mc,
+  year(CAST(campaign_start_date AS DATE)) + 1 AS fy,
+  TRY_CAST(TRY_CAST(responded_date AS TIMESTAMP) AS DATE) AS rd
+FROM read_csv('{src("campaign_members.csv")}', all_varchar=true)
+WHERE lower(responded) = 'true';
+""")
+q("""
+WITH fp AS (SELECT cid, marketing_code AS mc, fy, min(d) AS first_pay FROM pay GROUP BY 1, 2, 3)
+SELECT count(*) AS response_rows,
+       count(fp.first_pay) AS matched_to_same_code_same_year_payment,
+       count(*) FILTER (WHERE fp.first_pay = r.rd) AS response_date_equals_first_payment
+FROM resp r LEFT JOIN fp ON fp.cid = r.cid AND fp.mc = r.mc AND fp.fy = r.fy""")
+```
+
+Every response lines up with a payment on the same code in the same year, dated on the first payment. "Responded" is not an independent engagement signal; it is a payment. `responded`, `response_type` and `responded_date` are excluded. Solicitation *counts* (who was mailed) remain a candidate feature.
+
+## Passport is missing for about half of donors, and missing ≠ not engaged
+
+```{python}
+#| label: tbl-passport-cov
+#| tbl-cap: "Share of each year's paying donors with any Passport viewing row"
+q("""
+WITH d AS (SELECT DISTINCT cid, fy FROM pay),
+     v AS (SELECT DISTINCT constituent_id, fiscal_year FROM passport)
+SELECT d.fy, count(*) AS donors,
+       round(100 * avg((v.constituent_id IS NOT NULL)::INT), 1) AS pct_with_passport
+FROM d LEFT JOIN v ON v.constituent_id = d.cid AND v.fiscal_year = d.fy
+GROUP BY 1 ORDER BY 1""")
+```
+
+Only 50–60% of donors have any Passport row in a given year. A missing row can mean no account, no consent to share, or no viewing; the table cannot tell these apart. Filling missing with zero would encode "unknown" as "disengaged", so Passport is encoded as a `passport_observed` flag plus engagement values for observed donors only.
+
+## Handling decisions
+
+| Issue | Size | Likely reason | Action | Rationale for modeling |
+|---|---|---|---|---|
+| Degree, employment, UofU fields | 100% missing / constant | Blank by design | Drop | No information |
+| Spouse ID / marital status | ~91% missing | No linked spouse | Keep spouse ID for grouping only | Random splits would leak a couple's shared giving |
+| Sustainer, giving group, major-donor class, age | Present but snapshot | Describe donor at extract end | Exclude | Leaks the future |
+| Campaign `responded*` fields | 72,707 responses | Derived from payments | Exclude | Restates the outcome |
+| Payments to orgs / SYN-ORPHAN | ~37,700 rows | Org hard credits, unmatched | Exclude from person giving | Org gifts return as soft credits; orphans unattributable |
+| Zero-dollar payments | 1,086 rows | Corrections | Exclude from totals | Not gifts |
+| Duplicate / orphan soft credits | 79 / 79 rows | Export duplication / unmatched | Drop | Prevents double counting |
+| Legacy gifts with no constituent | ~18% of rows | Unmatched households | Exclude from person features | Note as a coverage limit |
+| Legacy gifts shared by 2 people | 9,440 rows | Couples | Tenure/counts only, never summed dollars | Summing double-counts |
+| Passport absence | ~40–50% of donors | No account, consent, or viewing | `passport_observed` flag, not zero | Missing ≠ low engagement |
+| Cultivation fields | 4,000 rows | Staff decisions | Exclude from features; use for causal check | Encodes the intervention |
+
+# Building the Analysis Table and the Target {#sec-target}
+
+**Q2: How rare is movement from below $1,200 to each tier?**
+
+```{python}
+#| label: tbl-population
+#| tbl-cap: "Recognized giving population by fiscal year"
+con.execute("""
+CREATE TABLE rg AS
+SELECT cid, fy, sum(amt) AS giving, sum(hard) AS hard, sum(soft) AS soft FROM (
+  SELECT cid, fy, amt, amt AS hard, 0 AS soft FROM pay
+  UNION ALL SELECT cid, fy, amt, 0, amt FROM softp) GROUP BY 1, 2;
+""")
+BANDS = [0, 0.01, 250, 600, 1200, 2000, 5000, np.inf]
+BAND_LABELS = ["$0", "$1–249", "$250–599", "$600–1,199", "$1,200–1,999", "$2,000–4,999", "$5,000+"]
+def band(x): return pd.cut(x, BANDS, right=False, labels=BAND_LABELS)
+
+q("""SELECT fy, count(*) AS active_people, round(median(giving)) AS median_giving,
+  count(*) FILTER (WHERE giving < 1200) AS below_1200, count(*) FILTER (WHERE giving >= 1200) AS at_1200,
+  count(*) FILTER (WHERE giving >= 2000) AS at_2000, count(*) FILTER (WHERE giving >= 5000) AS at_5000,
+  count(*) FILTER (WHERE giving >= 10000) AS at_10000, round(sum(giving)) AS recognized_dollars
+  FROM rg GROUP BY 1 ORDER BY 1""")
+```
+
+About 31,000–38,000 people give each year with a median gift of about $60, and only around 100 reach $1,200. At $5K and $10K there are single-digit counts per year. Before even defining "upgrade", the positive class is tiny. The FY2026 jump of about 5,400 donors is consistent with the closure-response campaign and is the first sign that the last year is unusual.
+
+## How donors move between giving bands
+
+```{python}
+#| label: fig-transitions
+#| fig-cap: "Year-over-year transitions between giving bands, FY2021–FY2025 score years"
+trans = q("""
+SELECT a.cid, a.fy, a.giving AS g0, coalesce(b.giving, 0) AS g1
+FROM rg a LEFT JOIN rg b ON a.cid = b.cid AND b.fy = a.fy + 1 WHERE a.fy <= 2025""")
+trans["from"], trans["to"] = band(trans.g0), band(trans.g1)
+mat = pd.crosstab(trans["from"], trans["to"], normalize="index").loc[BAND_LABELS[1:], BAND_LABELS]
+counts = pd.crosstab(trans["from"], trans["to"]).loc[BAND_LABELS[1:], BAND_LABELS]
+
+fig, ax = plt.subplots(figsize=(9, 4.4))
+ax.imshow(mat.values, cmap="Blues", vmin=0, vmax=0.8, aspect="auto")
+for i in range(mat.shape[0]):
+    for j in range(mat.shape[1]):
+        v, n = mat.values[i, j], counts.values[i, j]
+        txt = f"{v:.1%}" if v >= 0.001 else (f"{n}" if n else "")
+        ax.text(j, i, txt, ha="center", va="center", fontsize=8, color="white" if v > 0.45 else INK)
+ax.set_xticks(range(mat.shape[1]), mat.columns, rotation=20); ax.set_yticks(range(mat.shape[0]), mat.index)
+ax.set_xlabel("Next fiscal year recognized giving"); ax.set_ylabel("Score-year giving")
+ax.grid(False); ax.set_title("Where donors land the following year (row %; raw counts where <0.1%)")
+plt.tight_layout(); plt.show()
+```
+
+- **Upgrades depend steeply on starting level.** From $1–249 almost nobody reaches $2K; from $600–1,199, about 6% do. Any model will lean heavily on distance to the threshold.
+- **The major tier is unstable.** Only about 28% of $1,200–1,999 donors stay in that band, and about half of $2,000–4,999 donors fall below $1,200 the next year. Retaining new mid-level donors matters as much as finding them.
+- **About one in five eligible donors gives $0 the next year,** so lapsing is a common negative outcome alongside "stays below $1,200".
+
+## Target candidates: tier × horizon
+
+```{python}
+#| label: tbl-targets
+#| tbl-cap: "Events and rates for each tier, 1-year and 3-year horizons (eligible = active, < $1,200)"
+con.execute("""
+CREATE TABLE elig AS
+SELECT a.cid AS cid, a.fy AS t, a.giving AS g_t,
+  coalesce(n1.giving, 0) AS g_next,
+  greatest(coalesce(n1.giving,0), coalesce(n2.giving,0), coalesce(n3.giving,0)) AS g_max3
+FROM rg a
+LEFT JOIN rg n1 ON n1.cid = a.cid AND n1.fy = a.fy + 1
+LEFT JOIN rg n2 ON n2.cid = a.cid AND n2.fy = a.fy + 2
+LEFT JOIN rg n3 ON n3.cid = a.cid AND n3.fy = a.fy + 3
+WHERE a.fy BETWEEN 2021 AND 2025 AND a.giving < 1200;
+""")
+elig = q("SELECT * FROM elig")
+rows = []
+for tier in [1200, 2000, 5000, 10000]:
+    one = elig.assign(y=elig.g_next >= tier)
+    three = elig[elig.t <= 2023].assign(y=lambda d: d.g_max3 >= tier)
+    rows.append({"tier": f"≥${tier:,}",
+                 "1yr events (FY21–25 scores)": int(one.y.sum()), "1yr rate %": 100 * one.y.mean(),
+                 "3yr events (FY21–23 scores)": int(three.y.sum()), "3yr rate %": 100 * three.y.mean(),
+                 "3yr unique people": three.loc[three.y, "cid"].nunique()})
+tgt = pd.DataFrame(rows).set_index("tier")
+tgt
+```
+
+```{python}
+#| label: fig-target-rate
+#| fig-cap: "Upgrade rate by tier and horizon"
+fig, ax = plt.subplots(figsize=(8.5, 4))
+x = np.arange(len(tgt))
+ax.bar(x - 0.2, tgt["1yr rate %"], 0.4, color=C1, label="1-year (FY21–25 scores)")
+ax.bar(x + 0.2, tgt["3yr rate %"], 0.4, color=C2, label="3-year (FY21–23 scores)")
+for xi, (r1, r3, e1, e3) in enumerate(zip(tgt["1yr rate %"], tgt["3yr rate %"],
+                                         tgt["1yr events (FY21–25 scores)"], tgt["3yr events (FY21–23 scores)"])):
+    ax.text(xi - 0.2, r1, f"{e1} ev", ha="center", va="bottom", fontsize=8)
+    ax.text(xi + 0.2, r3, f"{e3} ev", ha="center", va="bottom", fontsize=8)
+ax.set_xticks(x, tgt.index); ax.set_xlabel("Tier reached")
+ax.set_ylabel("% of eligible donors who upgrade"); ax.legend()
+ax.set_title("Only the $1,200 and $2,000 tiers have enough events to learn from")
+plt.tight_layout(); plt.show()
+```
+
+```{python}
+#| label: tbl-target-by-year
+#| tbl-cap: "Primary and secondary targets by score year"
+by_year = elig.assign(y2k=elig.g_next >= 2000, y1200=elig.g_next >= 1200).groupby("t").agg(
+    eligible=("cid", "size"), events_2000=("y2k", "sum"), events_1200=("y1200", "sum"))
+by_year["rate_2000_%"] = 100 * by_year.events_2000 / by_year.eligible
+by_year["rate_1200_%"] = 100 * by_year.events_1200 / by_year.eligible
+by_year
+```
+
+**What this decides:**
+
+- **≥$2K in one year: 112 events in 160,919 donor-years (0.07%).** This is the primary target. Lift must be stated against 0.07%, not the problem statement's ~1%.
+- **≥$5K and ≥$10K: 13 and 9 events** across all years. Enough to describe, not to train or validate a model. They become an estimated tier attached to the $2K ranking.
+- **≥$1,200 has 2.4× as many events (269)** and is PBS Utah's own major-donor line, so it is a useful secondary or auxiliary target.
+- **The 3-year horizon** adds about 25% more events, but only three score cohorts have complete follow-up, leaving no room for an honest time-based holdout. It stays secondary.
+- At 0.07%, a model that predicts "nobody upgrades" is 99.93% accurate and useless. Evaluation must use **PR-AUC and precision at the list size fundraisers can work** (125 per officer, about 1,000 total).
+
+# Which Donor Behaviors Relate to Upgrading? {#sec-predictors}
+
+**Q3–Q5.** Every feature is built only from records dated on or before June 30 of score year *t*. Legacy gifts contribute counts, recency and tenure only. Each feature is shown as an event rate and as **lift** (rate ÷ the 0.07% base rate).
+
+```{python}
+#| label: features
+#| code-summary: "Score-date features (all computed from records on or before June 30 of t)"
+con.execute("""
+CREATE TABLE f_pay AS
+SELECT e.cid, e.t,
+  sum(p.amt)       FILTER (WHERE p.fy = e.t)                                   AS hard_t,
+  count(*)         FILTER (WHERE p.fy = e.t)                                   AS n_pay_t,
+  count(DISTINCT month(p.d)) FILTER (WHERE p.fy = e.t)                         AS months_paid_t,
+  count(*)         FILTER (WHERE p.fy = e.t AND p.pledge_gift_type='Recurring') AS n_rec_t,
+  sum(p.amt)       FILTER (WHERE p.fy = e.t AND p.pledge_gift_type='Outright')  AS outright_t,
+  arg_max(p.amt, p.d) FILTER (WHERE p.fy = e.t AND p.pledge_gift_type='Recurring') * 12 AS annualized_recurring_t,
+  max(p.amt)       FILTER (WHERE p.fy = e.t)                                   AS max_gift_t,
+  max(p.amt)                                                                   AS max_gift_modern,
+  count(DISTINCT p.fy)                                                         AS modern_years_active,
+  min(p.fy)                                                                    AS first_modern_fy,
+  count(*)         FILTER (WHERE p.gift_type = 'Upgrade')                      AS n_upgrade_gifts
+FROM elig e JOIN pay p ON p.cid = e.cid AND p.fy <= e.t
+GROUP BY 1, 2;
+
+CREATE TABLE f_soft AS
+SELECT e.cid, e.t, count(*) AS n_soft, sum(s.amt) AS soft_amt_to_t,
+  bool_or(s.org_type = 'DAF Sponsor') AS has_daf
+FROM elig e JOIN softp s ON s.cid = e.cid AND s.fy <= e.t GROUP BY 1, 2;
+
+-- Legacy history per linked person: counts/recency only, never summed household dollars
+CREATE TABLE leg_person AS
+SELECT cid, count(*) AS legacy_gifts, count(DISTINCT fy) AS legacy_years, min(fy) AS legacy_first_fy,
+  max(fy) AS legacy_last_fy
+FROM (SELECT c1 AS cid, fy FROM legacy WHERE c1 IS NOT NULL
+      UNION ALL SELECT c2, fy FROM legacy WHERE c2 IS NOT NULL) GROUP BY 1;
+
+-- Solicitation assignment only; response fields deliberately not read
+CREATE TABLE f_sol AS
+SELECT e.cid, e.t,
+  count(*) FILTER (WHERE m.fy = e.t) AS solicit_t,
+  count(*) FILTER (WHERE m.fy = e.t AND c."Communication Method" IN ('Phone','In-Person')) AS solicit_personal_t
+FROM elig e JOIN members m ON m.cid = e.cid AND m.fy <= e.t
+LEFT JOIN codes c ON c."Marketing Code" = m.marketing_code
+GROUP BY 1, 2;
+
+CREATE TABLE f_pp AS
+SELECT e.cid, e.t,
+  bool_or(p.fiscal_year = e.t) AS pp_observed_t,
+  sum(p.titles_viewed) FILTER (WHERE p.fiscal_year = e.t) AS pp_titles_t
+FROM elig e JOIN passport p ON p.constituent_id = e.cid AND p.fiscal_year <= e.t GROUP BY 1, 2;
+""")
+
+panel = q("""
+SELECT e.*, (e.g_next >= 2000)::INT AS y2k, (e.g_next >= 1200)::INT AS y1200,
+  prev.giving AS g_prev,
+  fp.* EXCLUDE (cid, t), fs.* EXCLUDE (cid, t), lp.* EXCLUDE (cid), so.* EXCLUDE (cid, t), pp.* EXCLUDE (cid, t),
+  pr.spouse_id
+FROM elig e
+LEFT JOIN rg prev  ON prev.cid = e.cid AND prev.fy = e.t - 1
+LEFT JOIN f_pay fp ON fp.cid = e.cid AND fp.t = e.t
+LEFT JOIN f_soft fs ON fs.cid = e.cid AND fs.t = e.t
+LEFT JOIN leg_person lp ON lp.cid = e.cid
+LEFT JOIN f_sol so ON so.cid = e.cid AND so.t = e.t
+LEFT JOIN f_pp pp ON pp.cid = e.cid AND pp.t = e.t
+LEFT JOIN persons pr ON pr.cid = e.cid
+""")
+p = panel
+for c in ["hard_t","n_pay_t","months_paid_t","n_rec_t","outright_t","annualized_recurring_t","n_soft",
+          "soft_amt_to_t","solicit_t","solicit_personal_t","n_upgrade_gifts","modern_years_active"]:
+    p[c] = p[c].fillna(0)
+p["is_recurring_t"]   = (p.n_rec_t > 0).astype(int)
+p["has_outright_t"]   = (p.outright_t > 0).astype(int)
+p["has_soft"]         = (p.n_soft > 0).astype(int)
+p["has_daf"]          = p.has_daf.fillna(False).astype(int)
+p["has_legacy"]       = p.legacy_gifts.notna().astype(int)
+p["pp_observed_t"]    = p.pp_observed_t.fillna(False).astype(int)
+p["first_fy"]         = p[["legacy_first_fy", "first_modern_fy"]].min(axis=1)
+p["tenure_years"]     = p.t - p.first_fy + 1
+p["prev_known"]       = p.t > 2021            # FY2020 lives in the household-level legacy system
+p["growth_vs_prev"]   = np.where(p.prev_known, p.g_t / p.g_prev.fillna(0).replace(0, np.nan), np.nan)
+p["household"]        = np.where(p.spouse_id.notna() & (p.spouse_id < p.cid), p.spouse_id, p.cid)
+BASE2K = p.y2k.mean()
+print(f"Panel: {len(p):,} donor-years · {p.cid.nunique():,} people · {p.y2k.sum()} ≥$2K events · base rate {BASE2K:.4%}")
+```
+
+```{python}
+#| label: lift-helpers
+#| code-summary: "Helpers: event rate and lift for any grouping, and a labeled lift bar chart"
+def lift(df, by, y="y2k", order=None):
+    g = df.groupby(by, observed=True)[y].agg(donor_years="size", events="sum")
+    g["rate_%"] = 100 * g.events / g.donor_years
+    g["lift"] = (g.events / g.donor_years) / df[y].mean()
+    g["share_of_events_%"] = 100 * g.events / df[y].sum()
+    return g.reindex(order) if order is not None else g
+
+def lift_bar(ax, tab, title, xlabel, color=C1):
+    x = np.arange(len(tab))
+    ax.bar(x, tab["lift"], color=color, width=0.62)
+    ax.axhline(1, color=MUTED, lw=1, ls="--")
+    for xi, (l, e) in enumerate(zip(tab["lift"], tab["events"])):
+        ax.text(xi, l, f"{l:.1f}×\n{int(e)} ev", ha="center", va="bottom", fontsize=8, color=INK)
+    ax.set_xticks(x, [str(i) for i in tab.index], fontsize=8)
+    ax.set_title(title, fontsize=10); ax.set_ylim(0, max(tab["lift"].max() * 1.3, 1.5))
+    ax.set_xlabel(xlabel); ax.set_ylabel("Lift vs. base rate (dashed = 1×)")
+```
+
+## What is observable at the score date?
+
+```{python}
+#| label: fig-coverage
+#| fig-cap: "Feature-source coverage among eligible donors by score year"
+cov = p.groupby("t").agg(legacy=("has_legacy", "mean"), passport=("pp_observed_t", "mean"),
+                         solicited=("solicit_t", lambda s: (s > 0).mean())) * 100
+fig, ax = plt.subplots(figsize=(8.5, 4))
+for col, c, lab in [("legacy", C1, "Linked legacy history"), ("passport", C2, "Passport viewing observed"),
+                    ("solicited", C3, "Solicited in score year")]:
+    ax.plot(cov.index, cov[col], marker="o", color=c, label=lab)
+ax.set_xticks(cov.index, [FY(t) for t in cov.index]); ax.set_ylim(0, 100)
+ax.set_xlabel("Score fiscal year"); ax.set_ylabel("% of eligible donors with source observed")
+ax.set_title("Legacy coverage shrinks and solicitation coverage grows over time"); ax.legend()
+plt.tight_layout(); plt.show()
+```
+
+Coverage is not constant: legacy linkage falls as newer donors enter the file, and solicitation coverage rises as the campaign source accumulates. A model could learn "which year is this?" from these sources instead of donor potential, so their contribution has to be checked within score year.
+
+## Q3: Current-year giving level is the dominant signal, with a synthetic fingerprint
+
+```{python}
+#| label: fig-giving-level
+#| fig-cap: "Lift by score-year giving and by largest single gift"
+gband = pd.cut(p.g_t, [0, 100, 250, 251, 600, 1200], right=False,
+               labels=["<$100", "$100–249", "exactly $250", "$251–599", "$600–1,199"])
+t_g = lift(p.assign(band=gband), "band")
+mband = pd.cut(p.max_gift_modern.fillna(0), [0, 25, 100, 250, 500, 1000, np.inf], right=False,
+               labels=["<$25", "$25–99", "$100–249", "$250–499", "$500–999", "$1,000+"])
+t_m = lift(p.assign(band=mband), "band")
+fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+lift_bar(axes[0], t_g, "Upgrade lift by score-year recognized giving", "Score-year recognized giving")
+lift_bar(axes[1], t_m, "Upgrade lift by largest single modern payment", "Largest single payment", color=C2)
+plt.tight_layout(); plt.show()
+t_g
+```
+
+Giving level separates donors sharply, but it also exposes an artifact of the synthetic data: **two exact amounts account for most events.** Donors who gave exactly $600 (nearly the whole $600–1,199 band) convert at about 5.7% (82× lift) and supply 75 of 112 events; donors at exactly $250 supply another 21. The $251–599 range between them has two events. Real donor files do not cluster like this.
+
+```{python}
+#| label: tbl-fingerprint
+#| tbl-cap: "What the upgrade events look like"
+nxt = q("""SELECT e.cid, e.t, e.g_next, r.hard, r.soft, coalesce(r2.giving, 0) AS g_plus2
+           FROM elig e JOIN rg r ON r.cid = e.cid AND r.fy = e.t + 1
+           LEFT JOIN rg r2 ON r2.cid = e.cid AND r2.fy = e.t + 2 WHERE e.g_next >= 2000""")
+hard_only = q("SELECT count(*) AS n FROM elig e JOIN rg r ON r.cid = e.cid AND r.fy = e.t + 1 WHERE r.hard >= 2000").n[0]
+k = nxt[nxt.t <= 2024]
+pd.Series({
+    "Events with a soft credit in the outcome year": f"{(nxt.soft > 0).mean():.0%}",
+    "Median soft-credit share of outcome-year giving": f"{(nxt.soft / nxt.g_next).median():.0%}",
+    "Events whose outcome-year giving is exactly $2,000": f"{(nxt.g_next.round() == 2000).mean():.0%}",
+    "Events if only hard-credit payments counted": f"{hard_only}",
+    "Still ≥$2K two years out (scores ≤ FY2024)": f"{(k.g_plus2 >= 2000).mean():.0%}",
+    "Back to $0 two years out (scores ≤ FY2024)": f"{(k.g_plus2 == 0).mean():.0%}",
+}, name="value").to_frame()
+```
+
+**Implications:** (1) Every event includes a soft credit, so **whether sponsor/DAF gifts count toward a donor's tier decides whether the target exists**; this must be confirmed with the sponsor. (2) A model can score well just by learning "$600 → $2,000", so amounts should be **banded or logged, never exact**, and synthetic performance read as a pipeline test. (3) Upgrades are **episodic** (about one in five is still at $2K two years later), so the dashboard should show each prospect's jump history.
+
+## Q3: How donors give: recurring, outright, sponsor-routed
+
+```{python}
+#| label: fig-gift-mode
+#| fig-cap: "Lift by gift mode, recurring value and soft-credit history"
+mode = np.select([(p.is_recurring_t == 1) & (p.has_outright_t == 1), p.is_recurring_t == 1, p.has_outright_t == 1],
+                 ["Recurring + outright", "Recurring only", "Outright only"], "Soft credit only")
+t_mode = lift(p.assign(mode=mode), "mode", order=["Recurring only", "Outright only", "Recurring + outright", "Soft credit only"]).dropna(how="all")
+t_soft = lift(p.assign(s=np.select([p.has_daf == 1, p.has_soft == 1], ["DAF soft credit", "Other sponsor"], "None")), "s",
+              order=["None", "Other sponsor", "DAF soft credit"])
+arv = pd.cut(p.annualized_recurring_t, [-0.01, 0, 120, 240, 600, np.inf],
+             labels=["Not recurring", "≤$120/yr", "$121–240", "$241–600", ">$600/yr"])
+t_arv = lift(p.assign(a=arv), "a")
+fig, axes = plt.subplots(1, 3, figsize=(13, 4))
+lift_bar(axes[0], t_mode, "Gift mode in score year", "Gift mode")
+lift_bar(axes[1], t_arv, "Annualized recurring value", "Monthly gift × 12", color=C3)
+lift_bar(axes[2], t_soft, "Soft credits to date", "Soft-credit history", color=C2)
+plt.tight_layout(); plt.show()
+t_soft
+```
+
+- **Gift channel matters more than gift size.** Donors with a **DAF soft credit** convert at about 5% (73× lift) and supply about a third of events from 0.5% of donor-years. This is plausible in real data: DAF users tend to be wealthier planned givers.
+- **Monthly sustainers are the *least* likely to jump.** Low-value sustainers convert below the base rate, and annualized recurring value has no positive relationship with the target. The problem statement's idea that recurring value signals capacity does not hold here; recurring value belongs on the dashboard as context, not in the ranking as a positive signal.
+
+## Q4: Tenure and momentum
+
+```{python}
+#| label: fig-momentum
+#| fig-cap: "Lift by year-over-year growth and by tenure"
+gp = p[p.prev_known].copy()
+gp["growth"] = pd.cut(gp.growth_vs_prev.fillna(-1), [-np.inf, 0, 0.9, 1.1, 1.5, np.inf],
+                      labels=["New / returned", "Down >10%", "Flat ±10%", "Up 10–50%", "Up >50%"])
+t_gr = lift(gp, "growth")
+ten = pd.cut(p.tenure_years, [0, 1, 3, 6, 11, 21, np.inf], labels=["1", "2–3", "4–6", "7–11", "12–21", "22+"])
+t_ten = lift(p.assign(ten=ten), "ten")
+fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+lift_bar(axes[0], t_gr, "Growth vs. prior year (FY2022+ scores)", "Change in giving vs. prior year")
+lift_bar(axes[1], t_ten, "Tenure (legacy + modern history)", "Years since first gift", color=C3)
+plt.tight_layout(); plt.show()
+t_gr
+```
+
+- **Tenure rises smoothly with upgrade likelihood.** Donors with 22+ years of history convert at about 2.6× the base rate, while first-year donors almost never upgrade. Tenure is only measurable with the legacy data, which is the strongest argument for keeping that source despite its linkage gaps.
+- **Momentum is U-shaped, not linear.** Donors whose giving *fell* more than 10% upgrade about as often as those who rose more than 50%, while flat donors sit below average. A single growth term would miss this. The "down" result was surprising enough that it became **Q6**: are these donors returning to a level they already reached?
+
+## Q5: Solicitations and Passport
+
+```{python}
+#| label: fig-engagement
+#| fig-cap: "Lift by solicitation volume and Passport viewing"
+sol = pd.cut(p.solicit_t, [-1, 0, 5, 15, 30, np.inf], labels=["0", "1–5", "6–15", "16–30", "31+"])
+t_sol = lift(p.assign(s=sol), "s")
+ppb = np.select([p.pp_observed_t == 0, p.pp_titles_t.fillna(0) <= 10], ["Not observed", "Observed, ≤10 titles"], "Observed, >10 titles")
+t_pp = lift(p.assign(pp=ppb), "pp", order=["Not observed", "Observed, ≤10 titles", "Observed, >10 titles"])
+fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+lift_bar(axes[0], t_sol, "Solicitations in score year", "Number of solicitations")
+lift_bar(axes[1], t_pp, "Passport viewing in score year", "Passport status", color=C2)
+plt.tight_layout(); plt.show()
+t_pp
+```
+
+**Two useful dead ends.** Solicitation volume is flat at about 1× once a donor is solicited at all: annual appeals go out broadly and do not separate future major donors, so counts can be dropped or kept only as a control. Passport viewing shows no positive signal; donors *without* observed viewing convert slightly more often than viewers. This confirms that missing Passport must not be scored as low potential, and that model performance should be checked separately for donors with and without Passport data.
+
+## Do the same signals hold at the $1,200 tier?
+
+Because the $2K target is so sparse, we checked whether the main relationships replicate at the secondary $1,200 target, which has more than twice as many events.
+
+```{python}
+#| label: tbl-1200
+#| tbl-cap: "Events and lift for the ≥$2K and ≥$1,200 targets, by key feature"
+groupings = {
+    "Score-year giving": pd.cut(p.g_t, [0, 100, 250, 500, 1200], right=False,
+                                labels=["<$100", "$100–249", "$250–499", "$500–1,199"]),
+    "Tenure (years)": pd.cut(p.tenure_years, [0, 2, 9, 19, np.inf], labels=["1–2", "3–9", "10–19", "20+"]),
+    "Recurring in score year": p.is_recurring_t.map({1: "Yes", 0: "No"}),
+    "DAF soft credit to date": p.has_daf.map({1: "Yes", 0: "No"}),
+    "Passport observed": p.pp_observed_t.map({1: "Yes", 0: "No"}),
+}
+pieces = {}
+for name, g in groupings.items():
+    a = lift(p.assign(g=g), "g")[["events", "lift"]]
+    b = lift(p.assign(g=g), "g", y="y1200")[["events", "lift"]]
+    pieces[name] = pd.concat({"≥$2K": a, "≥$1,200": b}, axis=1)
+pd.concat(pieces)
+```
+
+The direction of every relationship is the same at both tiers: higher current giving, longer tenure and DAF history raise the rate; recurring status and Passport observation do not. That consistency makes the findings more trustworthy than the small $2K counts alone would suggest, and supports using ≥$1,200 as an auxiliary target to stabilize training.
+
+# Who Are the Upgraders? Former Major Donors {#sec-former}
+
+**Q6 (added during exploration).** Some current sub-$1,200 donors already gave $1,200+ in an earlier modern year. Are they the "down >10%" rebounders?
+
+```{python}
+#| label: fig-former
+#| fig-cap: "Next-year ≥$2K rate by prior major-donor history (FY2022–FY2025 scores)"
+pm = q("""SELECT e.cid, e.t, max(r.giving) AS prior_max
+          FROM elig e JOIN rg r ON r.cid = e.cid AND r.fy < e.t GROUP BY 1, 2""")
+p = p.merge(pm, on=["cid", "t"], how="left")
+p["prior_major"] = np.where(p.t == 2021, "Unknown (no prior modern year)",
+                   np.where(p.prior_max.fillna(0) >= 1200, "Former major donor", "No prior major year"))
+fm = lift(p[p.t >= 2022], "prior_major", order=["No prior major year", "Former major donor"])
+
+fig, ax = plt.subplots(figsize=(7.5, 4))
+ax.bar(range(2), fm["rate_%"], color=[GREY, C1], width=0.55)
+for i, (rt, ev, n) in enumerate(zip(fm["rate_%"], fm.events, fm.donor_years)):
+    ax.text(i, rt, f"{rt:.2f}%\n{int(ev)} of {int(n):,}", ha="center", va="bottom", fontsize=9)
+ax.set_xticks(range(2), fm.index); ax.set_xlabel("Gave ≥$1,200 in an earlier modern year?")
+ax.set_ylabel("Next-year ≥$2K rate (%)"); ax.set_ylim(0, fm["rate_%"].max() * 1.3)
+ax.set_title("A few hundred former major donors produce about half the upgrades")
+plt.tight_layout(); plt.show()
+fm
+```
+
+```{python}
+#| label: tbl-former-growth
+#| tbl-cap: "≥$2K events by momentum group and prior major history (FY2022+ scores)"
+gp = p[p.prev_known].copy()
+gp["growth"] = pd.cut(gp.growth_vs_prev.fillna(-1), [-np.inf, 0, 0.9, 1.1, 1.5, np.inf],
+                      labels=["New / returned", "Down >10%", "Flat ±10%", "Up 10–50%", "Up >50%"])
+pd.crosstab(gp.growth, gp.prior_major, values=gp.y2k, aggfunc="sum", margins=True).fillna(0).astype(int)
+```
+
+This resolves the momentum puzzle. Former major donors are a tiny share of donor-years but produce roughly half of the ≥$2K events, at a rate hundreds of times higher than donors with no prior major year, and they account for much of the "down >10%" rebound. The target therefore mixes two different stories: **reactivating lapsed major donors** and **first-time progression**. Both are valuable, but they call for different conversations and possibly different lists. If PBS Utah only wants first-time progression, the event count roughly halves, which makes the modeling problem much harder.
+
+# Did Fundraiser Contact Change Giving? {#sec-cult}
+
+**Q7 (added during exploration).** Each year FY2022–FY2025, officers selected 1,000 donors (125 per portfolio); about 75% were contacted and 25% were **randomly held out**. Because the holdout is random, comparing the groups estimates the effect of contact.
+
+```{python}
+#| label: fig-cultivation
+#| fig-cap: "Next-year ≥$2K rate: not selected vs. selected (holdout and contacted), FY2022–FY2025"
+cult = q("SELECT synthetic_id AS cid, fiscal_year, contacted, holdout, program_adopted FROM cult")
+cult["t"] = cult.fiscal_year      # every selectee is an active < $1,200 donor in the selection year
+sel = p.merge(cult[["cid", "t", "contacted", "holdout", "program_adopted"]], on=["cid", "t"], how="left")
+sel["group"] = np.select([sel.holdout == True, sel.contacted == True], ["Selected · holdout", "Selected · contacted"], "Not selected")
+w = sel[sel.t.between(2022, 2025)]
+print(f"{len(cult):,} cultivation rows; {w.group.ne('Not selected').sum():,} match an eligible donor-year (FY2022–FY2025)")
+
+g4 = np.select([w.group.eq("Not selected"), w.holdout == True, w.program_adopted == True],
+               ["Not selected", "Holdout\n(no contact)", "Contacted ·\nprogram adopted"], "Contacted ·\nno program")
+ORDER4 = ["Not selected", "Holdout\n(no contact)", "Contacted ·\nno program", "Contacted ·\nprogram adopted"]
+r = lift(w.assign(g=g4), "g", order=ORDER4)
+fig, ax = plt.subplots(figsize=(8.5, 4))
+bars = ax.bar(range(4), r["rate_%"], color=[GREY, C1, C2, C2], width=0.6)
+bars[2].set_alpha(0.6)
+for i, (rt, ev, n) in enumerate(zip(r["rate_%"], r.events, r.donor_years)):
+    ax.text(i, rt, f"{rt:.2f}%\n{int(ev)} of {int(n):,}", ha="center", va="bottom", fontsize=8)
+ax.set_xticks(range(4), r.index, fontsize=9); ax.set_xlabel("Cultivation group")
+ax.set_ylabel("Next-year ≥$2K rate (%)"); ax.set_ylim(0, r["rate_%"].max() * 1.3)
+ax.set_title("Officers' picks convert far more often, and contact roughly doubles it")
+plt.tight_layout(); plt.show()
+r
+```
+
+```{python}
+#| label: tbl-cult-1200
+#| tbl-cap: "The same comparison for the ≥$1,200 target"
+lift(w.assign(g=g4), "g", y="y1200", order=ORDER4)
+```
+
+```{python}
+#| label: tbl-cult-former
+#| tbl-cap: "Where the ≥$2K events come from: prior major history × cultivation selection (FY2022–FY2025)"
+w.assign(selection=np.where(w.group.eq("Not selected"), "Not selected", "Selected for cultivation")) \
+ .groupby(["prior_major", "selection"]).y2k.agg(donor_years="size", events="sum")
+```
+
+This is the most important result in the notebook.
+
+- **The ≥$2K outcome mostly happens among donors the officers picked.** About 87% of FY2022–FY2025 events come from the roughly 4,000 selected donor-years, about 3% of the eligible frame.
+- **Officers already target well.** Held-out selectees, who received no contact, convert at about 1.2%, roughly 17× the base rate.
+- **Contact roughly doubles conversion,** and the effect is largest in portfolios that adopted the program. The same pattern appears at the ≥$1,200 tier. Because the holdout is random, this is close to a causal estimate.
+- The overlap table ties Sections 7 and 8 together: former major donors are only about 5% of selected donor-years (218 of ~4,000) but produce more than half of the selectees' events (45 of 84), and 45 of the 47 former-major upgrades came from donors officers had already selected.
+
+**Implication.** The target is partly *caused by the intervention*. Cultivation fields were already excluded as features, but contamination enters through the **label**: a model trained on raw outcomes learns "look like someone an officer would pick, then get contacted." The officers' **1.2% untreated hit rate is the benchmark** a model must beat, or the model must find prospects officers are missing. Any future deployment should keep a randomized holdout so the model's added value can be proven.
+
+# Does the Signal Hold Up Over Time? {#sec-stability}
+
+**Q8.**
+
+```{python}
+#| label: fig-stability
+#| fig-cap: "Next-year ≥$2K rate by giving band, one line per score year"
+gb = pd.cut(p.g_t, [0, 250, 600, 1200], right=False, labels=["<$250", "$250–599", "$600–1,199"])
+st = p.assign(b=gb).groupby(["t", "b"], observed=True).y2k.mean().unstack(0) * 100
+fig, ax = plt.subplots(figsize=(9, 4))
+colors = {2021: GREY, 2022: "#9fb9dd", 2023: "#6d9bd8", 2024: C1, 2025: C2}
+for t in st.columns:
+    ax.plot(st.index.astype(str), st[t], marker="o", color=colors[t], label=FY(t) + (" (closure shock)" if t == 2025 else ""))
+ax.set_xlabel("Score-year recognized giving"); ax.set_ylabel("Next-year ≥$2K rate (%)")
+ax.set_title("The giving-level gradient repeats every year; FY2025 is shifted up")
+ax.legend(ncols=3, fontsize=8); plt.tight_layout(); plt.show()
+```
+
+```{python}
+#| label: tbl-stability
+#| tbl-cap: "Share of next-year events captured by the top 10% of a simple ranking, by score year"
+def topk_capture(df, score, frac=0.10):
+    d = df.assign(_s=df[score].fillna(0)).sort_values("_s", ascending=False)
+    return d.head(int(np.ceil(len(d) * frac))).y2k.sum() / max(d.y2k.sum(), 1)
+p.groupby("t").apply(lambda d: pd.Series({
+    "events": d.y2k.sum(), "rate_%": 100 * d.y2k.mean(),
+    "top10%_capture_by_giving": topk_capture(d, "g_t"),
+    "top10%_capture_by_max_gift": topk_capture(d, "max_gift_t")}), include_groups=False)
+```
+
+The *ranking* is stable even though the *base rate* is not: in every year, the top 10% by score-year giving captures 86–100% of next-year events. FY2025 has the same ordering at roughly double the level, consistent with the closure-response campaign. This supports a rolling time split (train FY2022–23, validate FY2024) with FY2025 → FY2026 reported separately as a stress test, and it warns that a model calibrated on earlier years will under-predict in a shock year.
+
+# How Much Can Simple Rules Rank? {#sec-baseline}
+
+**Q9.** A quick check, not the final model: simple one-variable rules versus a regularized logistic regression trained on FY2022–23, evaluated with expected hits at fundraiser list sizes (ties broken at random, since about 1,300 donors tie at exactly $600). Each is evaluated on all donors and on **untreated donors only** (contacted rows removed).
+
+```{python}
+#| label: tbl-baselines
+#| tbl-cap: "PR-AUC and precision at list size for simple rules vs. a quick logistic regression"
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score
+
+feats = ["g_t", "max_gift_t", "max_gift_modern", "hard_t", "outright_t", "annualized_recurring_t", "n_pay_t",
+         "soft_amt_to_t", "has_daf", "modern_years_active", "tenure_years", "has_legacy", "legacy_years",
+         "n_upgrade_gifts", "solicit_t", "solicit_personal_t", "pp_observed_t", "pp_titles_t"]
+X = p[feats].fillna(0).astype(float)
+money = ["g_t", "max_gift_t", "max_gift_modern", "hard_t", "outright_t", "annualized_recurring_t",
+         "soft_amt_to_t", "pp_titles_t", "solicit_t", "n_pay_t"]
+X[money] = np.log1p(X[money])
+X["tenure_years"] = X["tenure_years"].clip(0, 40)
+p = p.merge(cult[["cid", "t", "contacted"]], on=["cid", "t"], how="left")
+p["contacted"] = p["contacted"].fillna(False).astype(bool)
+
+def fit_lr(mask):
+    mu, sd = X[mask].mean(), X[mask].std().replace(0, 1)
+    Z = (X - mu) / sd
+    m = LogisticRegression(C=0.3, class_weight="balanced", max_iter=2000).fit(Z[mask], p.y2k[mask])
+    return m.predict_proba(Z)[:, 1], int(p.y2k[mask].sum())
+p["lr_all"], ev_all = fit_lr(p.t.isin([2022, 2023]))
+p["lr_untreated"], ev_unt = fit_lr(p.t.isin([2022, 2023]) & ~p.contacted)
+print(f"Training events FY2022–23: all rows {ev_all}, untreated rows only {ev_unt}")
+
+def expected_hits(d, score, k):
+    g = d.groupby(d[score].fillna(0)).y2k.agg(["size", "sum"]).sort_index(ascending=False)
+    before = g["size"].cumsum() - g["size"]
+    take = (k - before).clip(lower=0).clip(upper=g["size"])
+    return float((take / g["size"] * g["sum"]).sum())
+
+def evaluate(d, score, ks=(125, 500, 1000)):
+    ap = average_precision_score(d.y2k, d[score].fillna(0))
+    out = {"PR-AUC": ap, "PR-AUC lift": ap / d.y2k.mean()}
+    for k in ks:
+        h = expected_hits(d, score, k)
+        out[f"hits@{k}"] = h; out[f"lift@{k}"] = (h / k) / d.y2k.mean()
+    return out
+
+res = []
+for t, label in [(2024, "Validation FY24→25"), (2025, "Test FY25→26 (shock)"),
+                 (2024, "Validation, untreated only"), (2025, "Test, untreated only")]:
+    d = p[(p.t == t) & (~p.contacted if "untreated" in label else True)]
+    for name, s in [("Score-year giving", "g_t"), ("Largest single gift", "max_gift_t"),
+                    ("Logistic · all rows", "lr_all"), ("Logistic · untreated rows", "lr_untreated")]:
+        res.append({"cohort": label, "ranking": name, "events": d.y2k.sum(), **evaluate(d, s)})
+res = pd.DataFrame(res).set_index(["cohort", "ranking"])
+res.round(1).assign(**{"PR-AUC": res["PR-AUC"].round(3)})
+```
+
+- **On all donors, a one-line rule already works:** ranking by score-year giving puts most next-year events in a 1,000-name list (about 25× lift). The logistic model does best on PR-AUC, but much of that is re-learning the $600 amount and the officers' selection.
+- **Untreated, the evidence nearly runs out.** Only about 13 training events remain once contacted rows are removed, and the untreated model overfits and does worse than the simple rule. A treatment-clean model is not reliable on this release without pooling years or adding the ≥$1,200 auxiliary target.
+
+The goal for the baseline model is therefore not "beat 0.07%" (easy) but **beat the officers' ~1.2% untreated hit rate at the same list size**, evaluated on untreated outcomes.
+
+# Results & Implications for Modeling
+
+## Data problems found
+
+1. **Snapshot and response fields leak the outcome.** The Sustainer flag, giving group and major-donor class restate FY2026 giving; campaign "responses" restate payments. All excluded.
+2. **Attribution, not corruption, is the main risk.** Org hard credits and soft credits would double count; 79 duplicate and 79 orphan soft credits are dropped; 1,086 zero-dollar payments are excluded.
+3. **Legacy data is household-level.** About 18% of legacy gifts link to no one and 9,440 link to two people, so legacy is used for tenure and counts only, never per-person dollars.
+4. **Passport is missing for 40–50% of donors, and missing is ambiguous.** Encoded with an observed flag, never as zero.
+5. **The synthetic data has a fingerprint** (exact $600 and $250 donors, events landing on exactly $2,000, all events involving soft credits), so strong synthetic results test the pipeline, not real-world lift.
+
+## Strongest relationships with the target
+
+- **Score-year giving level** is the dominant signal; upgraders are mostly already in the $250–$1,199 range.
+- **DAF / sponsor soft-credit history** is the largest single lift.
+- **Tenure** (requires legacy data) rises smoothly with upgrade likelihood.
+- **Prior major-donor history**: former majors produce about half of upgrades.
+- **Momentum is U-shaped** (large drops and large rises both predict upgrades), largely explained by former majors rebounding.
+- **No positive signal:** recurring value, solicitation counts, Passport viewing.
+
+## Concrete implications for the modeling phase
+
+| Finding | Decision |
+|---|---|
+| ≥$2K: 112 events; ≥$5K/≥$10K: 13/9 | Primary target ≥$2K in 1 year; ≥$1,200 as secondary/auxiliary; $5K/$10K reported as estimated tiers only |
+| Base rate 0.07% | Metrics: PR-AUC and precision@k at real capacity (125 per officer, ~1,000 total); lift stated vs. 0.07% |
+| Cultivation causes part of the outcome | Treat cultivation as a treatment: train/evaluate on untreated rows or score everyone as uncontacted; benchmark against officers' ~1.2% untreated hit rate; keep a randomized holdout in deployment |
+| Former majors are ~half of events | Ask the sponsor whether reactivation is in scope; report results separately for former majors and first-time progression |
+| Events depend on soft credits; amounts cluster | Confirm with the sponsor whether soft credits count toward tiers; use banded/logged amounts, never exact values |
+| Feature shortlist | Score-year giving (banded), largest gift, payment count, DAF / other-sponsor flags, tenure (legacy + modern), prior major history, up/down volatility flags, upgrade-gift flag |
+| Weak features | Keep recurring value and Passport as dashboard context; `passport_observed` flag plus fairness check by Passport status; drop solicitation counts |
+| Year-to-year swings; FY2025 shock | Rolling split: train FY2022–23, validate FY2024, stress-test FY2025; keep spouses together; never random-split rows |
+| Upgrades rarely persist | Dashboard should show jump history and lapse risk; consider a retention view for new mid-level donors |
+
+## Where our individual analyses differed, and how we resolved it
+
+| Question | Positions | Group decision |
+|---|---|---|
+| Primary target tier and horizon | One analysis recommended ≥$1,200 over 3 years for more events; the others recommended ≥$2K over 1 year | ≥$2K / 1 year is primary (matches the mid-tier business goal and allows a clean time holdout); ≥$1,200 is secondary/auxiliary; 3-year is a sensitivity check |
+| Timing of Passport and solicitation features | Some used year *t* (closed at the June 30 score date); others used only *t − 1* because campaign dates are FY markers and Passport is an annual aggregate | This notebook uses *t*; the modeling phase will rerun with *t − 1* as a sensitivity check, and use *t − 1* if results differ |
+| Including former major donors | Not separated in most individual work; one analysis found they drive about half of events | Keep in the frame for now, flag in every result table, and ask the sponsor |
+
+# Team Contributions
+
+| Member | Individual focus | Carried into this notebook |
+|---|---|---|
+| Anna Reimers | Problem framing, guiding questions, bivariate predictor views, cultivation contact effect at the $1,200 tier | Framing, Q3–Q5 structure, handling-decisions table, ≥$1,200 comparisons, cultivation analysis |
+| Matthew Lebrecht | DuckDB pipeline, transitions, synthetic fingerprint, cultivation as treatment, ranking baselines | Data pipeline, Sections 5, 6, 8–10 |
+| Bogdan Shalimov | Table-by-table data audit, snapshot and response leakage, validation design, coverage | Section 4, source table, validation split, coverage chart |
+| Chance Hansen | Target feasibility, former major donors, trajectory conditioning, Passport and recurring checks | Section 7, momentum interpretation, Passport/recurring conclusions |
+
+# AI Use Note
+
+- **Tools:** Claude (Anthropic) and OpenAI Codex were used by different members during individual work; Claude was used to merge the individual notebooks into this group notebook.
+- **What AI was used for:** structuring notebooks against the rubric; writing data-loading, cleaning, feature-building, plotting and SQL code; debugging file paths and Git LFS downloads; porting individual analyses (written in pandas, DuckDB and R) into one Python/DuckDB pipeline; suggesting follow-up checks (household duplication, response-field leakage, temporal drift, former-major conditioning).
+- **What was ours:** the choice of questions, interpretation of every output, which findings matter, the resolution of disagreements between individual analyses, and the modeling recommendations.
+- **How we verified:** each member reran their individual notebook from a clean kernel and checked row counts against the data dictionary and README; the group notebook reuses the code paths that produced the individual results, and its key numbers (160,919 eligible donor-years, 112 ≥$2K events, 13/9 at $5K/$10K, 269 at $1,200) were cross-checked against at least two independent individual analyses that computed them in different languages. AI output was not accepted as evidence on its own; the final notebook was rerun top to bottom and every interpretation was checked against its output.

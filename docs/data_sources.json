@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "directory": "donor_prediction_capstone_project/tables",
+  "source_reference": "eda_group.qmd",
+  "files": [
+    {
+      "name": "campaign_codes.csv",
+      "bytes": 3721319,
+      "sha256": "12a70b959eb4c8e07b02839bef5f03eae24a9fe9cb23b2560ca778cfdca6ee1c",
+      "url": "https://raw.githubusercontent.com/jefftwebb/donor_prediction_capstone_project/main/tables/campaign_codes.csv"
+    },
+    {
+      "name": "campaign_members.csv",
+      "bytes": 408835157,
+      "sha256": "db805ef7fe384f9166536a0bdc350ee79c5445678975985df56cb3a2aa43763b",
+      "url": "https://media.githubusercontent.com/media/jefftwebb/donor_prediction_capstone_project/main/tables/campaign_members.csv"
+    },
+    {
+      "name": "constituents_w_memberships.csv",
+      "bytes": 20656990,
+      "sha256": "76ecfe72c9db56494dc9dd8b0c95da15c17121b74dcc92b6a8b1d92c4a301927",
+      "url": "https://raw.githubusercontent.com/jefftwebb/donor_prediction_capstone_project/main/tables/constituents_w_memberships.csv"
+    },
+    {
+      "name": "cultivation.csv",
+      "bytes": 162581,
+      "sha256": "023f86c426162bf097c7e29fdd0a512b1f5ba5360ca339c52db18daaf31a4043",
+      "url": "https://raw.githubusercontent.com/jefftwebb/donor_prediction_capstone_project/main/tables/cultivation.csv"
+    },
+    {
+      "name": "officer_portfolios.csv",
+      "bytes": 246,
+      "sha256": "7a26886aef6a63e93d777f68592b40f7270498c38cfde745e5e5314c34380005",
+      "url": "https://raw.githubusercontent.com/jefftwebb/donor_prediction_capstone_project/main/tables/officer_portfolios.csv"
+    },
+    {
+      "name": "passport_viewing.csv",
+      "bytes": 16802389,
+      "sha256": "6e42b27376e8dde5ccff7c1005119cd0284fcb6018813e29364e70fb9b653076",
+      "url": "https://media.githubusercontent.com/media/jefftwebb/donor_prediction_capstone_project/main/tables/passport_viewing.csv"
+    },
+    {
+      "name": "soft_credits.csv",
+      "bytes": 396490,
+      "sha256": "7bcdc17819b9cae3b09dbcd8a15e2391b9f764b6e09c0727632898002a3173a6",
+      "url": "https://raw.githubusercontent.com/jefftwebb/donor_prediction_capstone_project/main/tables/soft_credits.csv"
+    },
+    {
+      "name": "team_approach_legacy_payments.csv",
+      "bytes": 241557050,
+      "sha256": "d26403f7337d8c4f37ff7fb1977dc2ef7cd25a63845b31262f622b07dae312cc",
+      "url": "https://media.githubusercontent.com/media/jefftwebb/donor_prediction_capstone_project/main/tables/team_approach_legacy_payments.csv"
+    },
+    {
+      "name": "unite_payments.csv",
+      "bytes": 264906264,
+      "sha256": "cb129568a9a3d863baf1719a5e04e812094ac95c031457a45be7b4b7c34fffaf",
+      "url": "https://media.githubusercontent.com/media/jefftwebb/donor_prediction_capstone_project/main/tables/unite_payments.csv"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Historical advantage over any-increase ranking is $23.9k</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Historical advantage over any-increase ranking is $23.9k</dc:title>
+    <dc:description>The conditional 95% interval for the historical difference is $20.2k to $28.1k. It excludes training and model-selection uncertainty and cannot establish real-world fundraising lift.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 86.4 394.2 
+L 854.4 394.2 
+L 854.4 178.2 
+L 86.4 178.2 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="LineCollection_1">
+    <path d="M 570.600885 280.309091 
+L 760.084211 280.309091 
+" clip-path="url(#p62f48ba95e)" style="fill: none; stroke: #2638c4; stroke-width: 7"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 570.600885 293.072727 
+L 570.600885 267.545455 
+" clip-path="url(#p62f48ba95e)" style="fill: none; stroke: #2638c4; stroke-width: 2"/>
+    <path d="M 760.084211 293.072727 
+L 760.084211 267.545455 
+" clip-path="url(#p62f48ba95e)" style="fill: none; stroke: #2638c4; stroke-width: 2"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 86.4 394.2 
+L 86.4 178.2 
+" clip-path="url(#p62f48ba95e)" style="fill: none; stroke: #8890a8; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m43a174ae78" d="M 0 6.708204 
+C 1.779036 6.708204 3.485448 6.001385 4.743416 4.743416 
+C 6.001385 3.485448 6.708204 1.779036 6.708204 0 
+C 6.708204 -1.779036 6.001385 -3.485448 4.743416 -4.743416 
+C 3.485448 -6.001385 1.779036 -6.708204 0 -6.708204 
+C -1.779036 -6.708204 -3.485448 -6.001385 -4.743416 -4.743416 
+C -6.001385 -3.485448 -6.708204 -1.779036 -6.708204 0 
+C -6.708204 1.779036 -6.001385 3.485448 -4.743416 4.743416 
+C -3.485448 6.001385 -1.779036 6.708204 0 6.708204 
+z
+" style="stroke: #2638c4"/>
+    </defs>
+    <g clip-path="url(#p62f48ba95e)">
+     <use xlink:href="#m43a174ae78" x="659.776954" y="280.309091" style="fill: #2638c4; stroke: #2638c4"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 27px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="659.776954" y="241.036364" transform="rotate(-0 659.776954 241.036364)">$23.9k</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="570.600885" y="330.535526" transform="rotate(-0 570.600885 330.535526)">$20.2k</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="760.084211" y="330.535526" transform="rotate(-0 760.084211 330.535526)">$28.1k</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="86.4" y="358.854545" transform="rotate(-0 86.4 358.854545)">No advantage</text>
+   </g>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">Historical advantage over any-increase ranking is $23.9k</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">Difference in mean net hard-credit growth · 1,000-household lists · conditional on fixed fitted models</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.381109)">Source: bootstrap_intervals.csv and cv_average.csv. 95% interval from 1,000 paired household resamples. Fits fixed; training and selection</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">uncertainty excluded. Synthetic, noncausal outcomes.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p62f48ba95e">
+   <rect x="86.4" y="178.2" width="768" height="216"/>
+  </clipPath>
+ </defs>
+</svg>

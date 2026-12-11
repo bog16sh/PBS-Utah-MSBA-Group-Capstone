@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Hard-credit giving rises while recognized giving falls</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Hard-credit giving rises while recognized giving falls</dc:title>
+    <dc:description>The selected list has +$34.3k hard-credit change alongside −$14.0k recognized change. Credit allocation must be reviewed before interpreting this as station revenue growth.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 288 399.6 
+L 873.6 399.6 
+L 873.6 156.6 
+L 288 156.6 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(183.2 199.195309)">Hard-credit</text>
+      <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(160.215 217.111809)">giving change</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(181.0275 353.677191)">Recognized</text>
+      <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #0a145a" transform="translate(160.215 371.593691)">giving change</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 543.08002 167.645455 
+L 787.482353 167.645455 
+L 787.482353 234.072664 
+L 543.08002 234.072664 
+z
+" clip-path="url(#p6654fd53f4)" style="fill: #2638c4"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 543.08002 322.127336 
+L 443.011765 322.127336 
+L 443.011765 388.554545 
+L 543.08002 388.554545 
+z
+" clip-path="url(#p6654fd53f4)" style="fill: #ac3f27"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 543.08002 399.6 
+L 543.08002 156.6 
+" clip-path="url(#p6654fd53f4)" style="fill: none; stroke: #8890a8; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2638c4" x="796.094118" y="206.653747" transform="rotate(-0 796.094118 206.653747)">+$34.3k</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #ac3f27" x="434.4" y="361.135628" transform="rotate(-0 434.4 361.135628)">−$14.0k</text>
+   </g>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">Hard-credit giving rises while recognized giving falls</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">Selected dollar-growth ranking · mean year-over-year change · 1,000 households</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.381109)">Source: cv_average.csv. Recognized giving includes soft credits. Hard credit is a positive-payment proxy, not audited net receipts. Changing</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">credit mix may explain part of the apparent gain.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6654fd53f4">
+   <rect x="288" y="156.6" width="585.6" height="243"/>
+  </clipPath>
+ </defs>
+</svg>

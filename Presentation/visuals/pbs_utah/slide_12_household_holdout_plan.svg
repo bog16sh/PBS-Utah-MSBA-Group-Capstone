@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="960pt" height="540pt" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>A household holdout can measure outreach’s added effect</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>A household holdout can measure outreach’s added effect</dc:title>
+    <dc:description>Randomizing whole households would support a contacted-versus-holdout comparison over the same follow-up window. The current synthetic results do not supply that causal estimate.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 960 540 
+L 960 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.568 341.82 
+L 226.656 341.82 
+L 226.656 231.93 
+L 47.568 231.93 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 283.44 341.82 
+L 462.528 341.82 
+L 462.528 231.93 
+L 283.44 231.93 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #e9ebf9; stroke: #2638c4; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 523.68 258.66 
+L 689.664 258.66 
+L 689.664 184.41 
+L 523.68 184.41 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 523.68 401.22 
+L 689.664 401.22 
+L 689.664 326.97 
+L 523.68 326.97 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 746.448 344.79 
+L 912.432 344.79 
+L 912.432 228.96 
+L 746.448 228.96 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #ffffff; stroke: #d3d7f3; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 229.653935 286.875 
+Q 255.04835 286.875 278.542108 286.875 
+" clip-path="url(#pb9fb4888d3)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 272.542108 283.875 
+L 278.542108 286.875 
+L 272.542108 289.875 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 464.815975 271.565379 
+Q 493.103688 247.522765 519.943167 224.711051 
+" clip-path="url(#pb9fb4888d3)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 513.428522 226.310864 
+L 519.943167 224.711051 
+L 517.314231 230.882655 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 464.60136 302.405006 
+Q 493.10309 332.16655 520.290219 360.555386 
+" clip-path="url(#pb9fb4888d3)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 518.306969 354.147054 
+L 520.290219 360.555386 
+L 513.973603 358.296987 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 691.996497 223.425964 
+Q 718.057377 244.553617 742.641833 264.484326 
+" clip-path="url(#pb9fb4888d3)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 739.87031 258.375426 
+L 742.641833 264.484326 
+L 736.091799 263.036205 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 691.767753 361.949345 
+Q 718.058259 335.135196 743.018113 309.678202 
+" clip-path="url(#pb9fb4888d3)" style="fill: none; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 736.675378 311.862168 
+L 743.018113 309.678202 
+L 740.959646 316.06277 
+z
+" clip-path="url(#pb9fb4888d3)" style="fill: #8890a8; stroke: #8890a8; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="137.112" y="266.507637" transform="rotate(-0 137.112 266.507637)">Eligible households</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(87.763797 302.827963)">Permission and</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(69.581062 319.854612)">preferences checked</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2638c4" x="372.984" y="266.507637" transform="rotate(-0 372.984 266.507637)">Random assignment</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="372.984" y="311.341288" transform="rotate(-0 372.984 311.341288)">Whole households</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="606.672" y="209.008438" transform="rotate(-0 606.672 209.008438)">Outreach group</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="606.672" y="239.229688" transform="rotate(-0 606.672 239.229688)">Coordinated contact</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="606.672" y="351.568437" transform="rotate(-0 606.672 351.568437)">Holdout group</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5b627a" x="606.672" y="381.789688" transform="rotate(-0 606.672 381.789688)">No campaign contact</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0a145a" x="829.44" y="265.255525" transform="rotate(-0 829.44 265.255525)">Compare outcomes</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(772.858516 303.956563)">Giving, retention,</text>
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(763.564531 320.983212)">cost and experience</text>
+   </g>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 24px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0a145a" x="52.8" y="50.63625" transform="rotate(-0 52.8 50.63625)">A household holdout can measure outreach’s added effect</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #5b627a" x="52.8" y="88.177969" transform="rotate(-0 52.8 88.177969)">Proposed measurement design; predictive rankings alone do not establish a contact effect.</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 494.667577)">Proposed design only. The previous pilot is archived; no replacement experiment is enrolled. Define the protocol, complete follow-up and</text>
+   <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; fill: #5b627a" transform="translate(52.8 508.157922)">uncertainty analysis before claiming incremental revenue.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb9fb4888d3">
+   <rect x="43.2" y="145.8" width="873.6" height="297"/>
+  </clipPath>
+ </defs>
+</svg>
