@@ -4,6 +4,8 @@ Giving 360 is the group's household outreach workspace, designed and built by Bo
 
 Staff can review the prioritized household list, inspect linked people and giving history, coordinate assignments, check contact restrictions, log activities and review operational analytics. Ranking and contact permission are separate. One household shares one plan. Optional Ollama inference runs on the host computer when configured; no external model service is required for the basic workspace.
 
+For local generation, start an up-to-date Ollama installation and run `ollama pull gemma4:12b` once. Set `PBS_AI_MODEL` to use another installed model or `PBS_AI_ENABLED=0` to use computed briefs only.
+
 This handoff contains **application source without donor lists or a seed database**. Reproduce the analysis with separately supplied course tables, then run:
 
 ```sh

@@ -147,7 +147,8 @@ by the household. Individual permission is not inferred from a household link.
 view, and drafts internal household review plans. Numerical evidence cards are
 computed by the application. Generated explanations require human review.
 
-Generative AI is optional: if Ollama is running locally with `llama3.2:latest`,
+Generative AI is optional. Run `ollama pull gemma4:12b` once with an up-to-date
+Ollama installation. When Ollama is running locally with `gemma4:12b`,
 the app uses that model at `127.0.0.1:11434`. There is no API key or external model
 service. Set `PBS_AI_MODEL` before launching to use another installed model, or
 `PBS_AI_ENABLED=0` to disable generation. No model is downloaded by this package.

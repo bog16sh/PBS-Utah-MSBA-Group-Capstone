@@ -13,7 +13,7 @@ import store
 OLLAMA = 'http://127.0.0.1:11434'
 # Do not let an HTTP_PROXY environment variable route local facts off this machine.
 urlopen = build_opener(ProxyHandler({})).open
-MODEL = os.environ.get('PBS_AI_MODEL', 'llama3.2:latest')
+MODEL = os.environ.get('PBS_AI_MODEL', 'gemma4:12b')
 SLOTS = threading.BoundedSemaphore(1)
 LOCK = threading.Lock()
 REQUESTS = {}
@@ -119,7 +119,7 @@ def generate(task, question, facts):
         'The application displays authoritative numeric evidence cards separately. If asked for a number, direct the reader to those cards and explain the definition. '
         'Be concise and useful for a nontechnical fundraiser. '
     )
-    payload = {'model': MODEL, 'stream': False, 'keep_alive': '10m',
+    payload = {'model': MODEL, 'stream': False, 'think': False, 'keep_alive': '10m',
                'options': {'temperature': .15, 'num_predict': 230, 'num_ctx': 4096},
                'messages': [{'role': 'system', 'content': system},
                             {'role': 'user', 'content': instructions + '\nQUESTION: ' + question + '\nVERIFIED FACTS: ' + json.dumps(facts)}]}
